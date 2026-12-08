@@ -352,3 +352,70 @@ Define $g_m(x) = \displaystyle \sum_{n=0}^m h_n(x)$ and let $m \to \infty$
 $g(x) = \displaystyle \sum_{n=0}^\infty h_n(x)$
 
 <span style="color:red">EVERYWHERE</span> continuous, <span style="color:red">NOWHERE</span> differentiable!
+
+---
+
+# Bonus slides
+
+---
+
+## $g$ is continuous
+
+Fix $x \in\mathbb{R}$.
+
+$0 \leq h(x) \leq 1 \;\Rightarrow\; 0 \leq h_n(x) \leq 2^{-n}$
+
+$g(x)$ converges by the Comparison Theorem:
+$$
+0 \leq g(x) - g_m(x) = \sum_{n=m+1}^\infty h_n(x) \leq \sum_{n=m+1}^\infty 2^{-n} = 2^{-m}
+$$
+\pause
+
+Fix $c \in \mathbb{R}$ and $\epsilon > 0$, choose $m$ such that $2^{-m} < \epsilon/3$
+
+\pause
+
+$h$ continuous $\Rightarrow$ $g_m$ continuous: $\exists\,\delta>0$ such that
+$$
+|x-c| < \delta \;\Rightarrow\; |g_m(x)-g_m(c)| < \epsilon/3
+$$
+
+\pause
+
+For $|x-c|<\delta$:
+$$\begin{aligned}
+|g(x)-g(c)| & \leq |g(x)-g_m(x)| + |g_m(x)-g_m(c)| + |g_m(c)-g(c)| \\[2mm]
+ & < \epsilon/3 + \epsilon/3 + \epsilon/3 = \epsilon
+\end{aligned}$$
+
+---
+
+## $g$ is nowhere differentiable
+
+Fix $x \in \mathbb{R}$. For $m \in \mathbb{N}$ take $k_m \in \mathbb{Z}$ with
+$$
+k_m 2^{-m} =: a_m \leq x \leq b_m := (k_m+1)2^{-m}
+$$
+\pause
+
+- $n \leq m$: $2^n[a_m,b_m] = [k_m 2^{n-m},(k_m+1)2^{n-m}]$ has consecutive multiples of $2^{n-m}$ as endpoints
+
+  $\Rightarrow\; 2^n[a_m,b_m] \subset [j,j+1]$ for some $j \in \mathbb{Z}$ and there $h' = \pm1$
+
+  $\Rightarrow$ on $[a_m,b_m]$, $h_n' = \pm1$  and $h_n(b_m) - h_n(a_m) = \pm 2^{-m}$
+
+- $n > m$: $2^n a_m$ and $2^n b_m$ are even integers, so $h_n(a_m) = h_n(b_m) = 0$
+
+\pause
+
+Thus,
+$$
+D_m := \frac{g(b_m)-g(a_m)}{b_m-a_m} = \sum_{n=0}^m (\pm 1)
+\equiv \begin{cases} -1 & \text{if } m \text{ even} \\ 0 & \text{if } m \text{ odd} \end{cases}
+$$
+
+so $|D_{m+1}-D_m| \geq 1$ for all $m$ and $(D_m)$ diverges
+
+\pause
+
+But if $g'(x)$ exists, then $D_m \to g'(x)$ (Exercise 5.4.7(a)). <span style="color:red">Contradiction!</span>

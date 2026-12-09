@@ -6,6 +6,7 @@ date: "Lecture 10"
 
 Topics:
 - Abbott §6.2: Pointwise and uniform convergence
+- Abbott §6.3: Differentiation of function sequences (first part)
 
 Formalization: [`FunctionSequences.v`](docs/rocq/RUG.Analysis.FunctionSequences.html)
 
@@ -280,7 +281,7 @@ x = 0     & \Rightarrow f_n(x) = 0 \\[5mm]
 
 **Theorem:** the following statements are equivalent:
 
-1. $f_n$ converges uniformly on $A$
+1. $f_n$ converges uniformly on $A$, i.e. there exists $f : A \to \mathbb{R}$ s.t. $f_n \to f$ uniformly on $A$
 2. for all $\epsilon>0$ there exists $N_\epsilon\in\mathbb{N}$ s.t.
 $$
 n, m \geq N_\epsilon
@@ -288,6 +289,8 @@ n, m \geq N_\epsilon
 |f_n(x)-f_m(x)| < \epsilon
 \qquad\forall\,x\in A
 $$
+
+**Exercise:** prove the theorem <span style="color:gray">(discussed in Tutorial 10)</span>
 ---
 
 ## Preservation of continuity
@@ -343,3 +346,83 @@ Reason: each $f_n$ is continuous at $x=1$, but the limit $f$ is not
 - $f_n\to 0$ pointwise but <span style="color:red">NOT</span> uniformly on $A=[0,1)$
 
 **Moral:** whether or not we have uniform convergence also depends on the set $A$!
+---
+
+## Uniform convergence, continuity and differentiability
+
+**We have seen**: uniform convergence preserves continuity.
+
+**Question**: Does it also preserve differentiability?
+---
+
+## A counter example
+
+![](../fig/lec12-example6a.svg)
+
+**Exercise:** $f_n(x) = \sqrt{x^2 + 1/n} \to |x|$ uniformly on $[-1,1]$
+
+Every $f_n$ is differentiable at $x=0$, but the limit is <span style="color:red">NOT</span>!
+---
+
+## Preservation of differentiability
+
+**Lemma:** assume that
+
+1. $f_n : [a,b] \to \mathbb{R}$ differentiable for all $n$
+2. $f_n'$ converges uniformly on $[a,b]$ <span style="color:gray">(note the prime!)</span>
+3. $f_n(x_0)$ converges for some $x_0\in [a,b]$
+
+Then $f_n$ converges uniformly on $[a,b]$
+---
+
+## Preservation of differentiability
+
+**Proof:** for each $\epsilon>0$ there exists $N_1, N_2\in\mathbb{N}$ such that
+$$\begin{aligned}
+n,m \geq N_1
+ & \;\;\Rightarrow\;\;
+|f_n'(x)-f_m'(x)| < \frac{\epsilon}{2(b-a)}\qquad\forall\,x\in [a,b]  \\[5mm]
+\pause n,m \geq N_2
+ & \;\;\Rightarrow\;\; \big|f_n(x_0)-f_m(x_0)\big| < \frac{\epsilon}{2}
+\end{aligned}$$
+
+\pause
+
+**Claim:**
+$$
+n,m \geq \max\{N_1,N_2\}
+\quad\Rightarrow\quad
+|f_n(x) - f_m(x)| < \epsilon \qquad\forall\,x\in [a,b]
+$$
+---
+
+## Preservation of differentiability
+
+**Proof of claim:** apply MVT to $g = f_n - f_m$:
+
+$$\begin{aligned}
+g(x)
+& = g(x) - g(x_0) + g(x_0) \\[3mm]
+\pause & = g'(c)(x-x_0) + g(x_0) \qquad\text{$c$ between $x$ and $x_0$} \\[6mm]
+\pause |g(x)| & \leq |g'(c)|\cdot|x-x_0| + |g(x_0)| \\[3mm]
+\pause & \leq |g'(c)|\cdot(b-a) + |g(x_0)| \\[6mm]
+\pause |f_n(x) - f_m(x)| & \leq {\color{red}|f_n'(c)-f_m'(c)|}\cdot(b-a) + {\color{blue} |f_n(x_0) - f_m(x_0)|}
+\end{aligned}$$
+---
+
+## Differentiability and uniform convergence
+
+**Theorem:** assume that
+
+1. $f_n : [a,b] \to \mathbb{R}$ differentiable for all $n$
+2. $f_n'\to g$ uniformly on $[a,b]$
+3. $f_n(x_0)$ converges for some $x_0\in [a,b]$
+
+Then there exists a differentiable $f : [a,b]\to\mathbb{R}$ such that
+$$
+f_n \to f \quad\text{uniformly} \qquad\text{and}\qquad f'=g
+$$
+
+**Moral:** $(\lim f_n)' = \lim (f_n')$ <span style="color:gray">— limit and derivative can be swapped</span>
+
+<span style="color:gray">Proof: next lecture</span>

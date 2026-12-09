@@ -161,25 +161,27 @@ tutorials:
       - §5.3 ex. 2, 3, 7
 
   - number: 10
-    reading: Abbott §6.2
+    reading: Abbott §6.2, §6.3
     content: |
       - **Pointwise convergence**
       - **Uniform convergence**
       - **Convergence types:** characterizations and examples
       - **Cauchy criterion** for uniform convergence
       - **Preservation of continuity** under uniform convergence
+      - **Uniform convergence and differentiability:** counterexample, and uniform convergence of $(f_n)$ from uniform convergence of $(f_n')$ and convergence at one point
     questions: |
       - Explain in your own words the meaning of pointwise and uniform convergence and how they differ.
       - Does uniform convergence imply pointwise convergence? Does pointwise convergence imply uniform convergence? Justify the statement with a proof or a counterexample.
       - How does continuity behave in the limit? Provide an example of a sequence of continuous functions that converges pointwise to a discontinuous function. Can you find a different example than the one in the lecture?
+      - Show that $f_n(x) = \sqrt{x^2 + 1/n}$ converges uniformly to $|x|$ on $[-1,1]$. Every $f_n$ is differentiable at $x=0$: what does this tell you about uniform convergence and differentiability?
     exercises:
       - §6.2 ex. 1, 2, 3
-      - "**Self-study:** read Abbott §6.2, then revisit the uniform Cauchy criterion"
+      - 'Prove the Cauchy criterion for uniform convergence: $(f_n)$ converges uniformly on $A$ if and only if for all $\epsilon>0$ there exists $N\in\mathbb{N}$ such that $|f_n(x)-f_m(x)|<\epsilon$ for all $n,m\geq N$ and all $x\in A$. *Hint:* for the converse, first use the Cauchy criterion for sequences to define the limit $f$ pointwise.'
 
   - number: 11
     reading: Abbott §6.3, §6.4, §6.5
     content: |
-      - **Uniform convergence and differentiability:** counterexample and preservation of differentiability under uniform convergence of the derivatives
+      - **Uniform convergence and differentiability:** preservation of differentiability under uniform convergence of the derivatives
       - **Series of functions:** Cauchy criterion, Weierstrass test, and **preservation of continuity and differentiability**
       - **Power series:** general form, pointwise convergence, and comparison arguments
       - **Radius of convergence:** definition, root and ratio tests, examples, and behavior at the endpoints

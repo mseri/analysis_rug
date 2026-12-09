@@ -5,7 +5,7 @@ date: "Lecture 11"
 ---
 
 Topics:
-- Abbott §6.3: Differentiation of function sequences
+- Abbott §6.3: Differentiation of function sequences (continued)
 - Abbott §6.4: Series of functions
 - Abbott §6.5: Power series and radius of convergence
 
@@ -15,68 +15,24 @@ Tutorial: [Tutorial 11](#tutorials/tutorial-11)
 
 ---
 
-
-
-## Uniform convergence, continuity and differentiability
-
-**Last lecture**: uniform convergence preserves continuity.
-
-**Question**: Does it also preserve differentiability?
----
-
-## A counter example
+## Uniform convergence and differentiability
 
 ![](../fig/lec12-example6a.svg)
 
-**Exercise:** $f_n(x) = \sqrt{x^2 + 1/n} \to |x|$ uniformly on $[-1,1]$
+**Last lecture:** $f_n(x) = \sqrt{x^2 + 1/n} \to |x|$ uniformly on $[-1,1]$
 
 Every $f_n$ is differentiable at $x=0$, but the limit is <span style="color:red">NOT</span>!
 ---
 
 ## Preservation of differentiability
 
-**Lemma:** assume that
+**Lemma (last lecture):** assume that
 
 1. $f_n : [a,b] \to \mathbb{R}$ differentiable for all $n$
 2. $f_n'$ converges uniformly on $[a,b]$ <span style="color:gray">(note the prime!)</span>
 3. $f_n(x_0)$ converges for some $x_0\in [a,b]$
 
 Then $f_n$ converges uniformly on $[a,b]$
----
-
-## Preservation of differentiability
-
-**Proof:** for each $\epsilon>0$ there exists $N_1, N_2\in\mathbb{N}$ such that
-$$\begin{aligned}
-n,m \geq N_1
- & \;\;\Rightarrow\;\;
-|f_n'(x)-f_m'(x)| < \frac{\epsilon}{2(b-a)}\qquad\forall\,x\in [a,b]  \\[5mm]
-\pause n,m \geq N_2
- & \;\;\Rightarrow\;\; \big|f_n(x_0)-f_m(x_0)\big| < \frac{\epsilon}{2}
-\end{aligned}$$
-
-\pause
-
-**Claim:**
-$$
-n,m \geq \max\{N_1,N_2\}
-\quad\Rightarrow\quad
-|f_n(x) - f_m(x)| < \epsilon \qquad\forall\,x\in [a,b]
-$$
----
-
-## Preservation of differentiability
-
-**Proof of claim:** apply MVT to $g = f_n - f_m$:
-
-$$\begin{aligned}
-g(x)
-& = g(x) - g(x_0) + g(x_0) \\[3mm]
-\pause & = g'(c)(x-x_0) + g(x_0) \qquad\text{$c$ between $x$ and $x_0$} \\[6mm]
-\pause |g(x)| & \leq |g'(c)|\cdot|x-x_0| + |g(x_0)| \\[3mm]
-\pause & \leq |g'(c)|\cdot(b-a) + |g(x_0)| \\[6mm]
-\pause |f_n(x) - f_m(x)| & \leq {\color{red}|f_n'(c)-f_m'(c)|}\cdot(b-a) + {\color{blue} |f_n(x_0) - f_m(x_0)|}
-\end{aligned}$$
 ---
 
 ## Preservation of differentiability

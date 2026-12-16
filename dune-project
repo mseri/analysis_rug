@@ -18,4 +18,4 @@
  (name waterproof-rug)
  (synopsis "Formalized RUG real analysis class from with Waterproof")
  (authors "Fionn Donoghue" "Marcello Seri")
- (depends rocq-core rocq-stdlib (rocq-waterproof (>= 3.1.1+9.1))))
+ (depends rocq-core rocq-stdlib (rocq-waterproof (>= 3.1.1+9.1)) (soupault (and :with-doc (>= 5.0)))))

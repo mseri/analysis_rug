@@ -139,13 +139,13 @@ Proof.
   It holds that |L| + 1 > 0.
   It holds that |M| + 1 > 0.
 
-  (** The next two lines are only useful to speed up the checker. *)
+  (* The next two lines are only useful to speed up the checker. *)
   It holds that / (2 * (|M| + 1)) > 0.
   It holds that / (2 * (|L| + 1)) > 0.
   It holds that ε / (2 * (|M| + 1)) > 0.
   It holds that ε / (2 * (|L| + 1)) > 0.
   
-  (** Near [c], [f] is bounded:
+  (* Near [c], [f] is bounded:
       [|f x - L| < 1] forces [|f x| < |L| + 1]. *)
   It holds that
     ∃ δ0 > 0, ∀ x ∈ ℝ, 0 < |x - c| < δ0
@@ -229,7 +229,7 @@ Proof.
   By Heps2 it holds that
     (|M| + 1) * (ε / (2 * (|M| + 1))) = ε / 2.
     
-  (** Split the error using
+  (* Split the error using
       [f·g - L·M = f·(g - M) + M·(f - L)]. *)
   We claim that
     |(f x * g x) - (L * M)|
@@ -352,14 +352,14 @@ Proof.
       |g x * M| = |g x| * | M |
     as (Hstep2).
     
-    (** We can do
+    (* We can do
         [ By Hstep1 and Hstep2 it suffices to show that
           |(/ g(x) - / M) * (g(x) * M)| = |g x - M|.]
         but it is really slow. The following rewrites achieve
         the same and are nearly instantaneous. *)
     rewrite <- Rabs_mult. rewrite <- Rabs_mult.
 
-    (** I would like to replace this [rewrite] into a
+    (* I would like to replace this [rewrite] into a
         [By Habs it suffices to show ...] but it seems to 
         get stuck. *)
     rewrite <- Habs.
@@ -472,7 +472,7 @@ Proof.
     We argue by contradiction.
     Assume that ¬ (∃ δ > 0, ∀ x ∈ ℝ, 0 < |x - c| < δ ⇒ |f x - L| < ε)
       as (Hno_delta).
-    (** For every [n] there is a point within [1/(n+1)] of [c] where [f] is
+    (* For every [n] there is a point within [1/(n+1)] of [c] where [f] is
         [ε]-far from [L]. *)
     We claim that
       ∀ n : ℕ, ∃ y : ℝ,
@@ -486,7 +486,7 @@ Proof.
         as (Hno_y).
       It suffices to show that
         ∃ δ > 0, ∀ x ∈ ℝ, 0 < |x - c| < δ ⇒ |f x - L| < ε.
-      (** The next two steps help Waterproof show that [δ = 1/(n+1)] is positive; without
+      (* The next two steps help Waterproof show that [δ = 1/(n+1)] is positive; without
           them the automation searches for several seconds. *)
       By (pos_INR n) it holds that INR n ≥ 0.
       It holds that 1 / (INR n + 1) > 0.
@@ -620,7 +620,7 @@ Lemma limit_epsilon_delta (f : ℝ → ℝ) (c L : ℝ)
     (Hf : _limit_ of f in c is L) :
     ∀ ε > 0, ∃ δ > 0, ∀ x ∈ ℝ, 0 < |x - c| < δ ⇒ |f x - L| < ε.
 Proof.
-  (** This is precisely the definition of [limit_in_point], so the hypothesis
+  (* This is precisely the definition of [limit_in_point], so the hypothesis
       [Hf] discharges the goal directly. Can you prove it step by step? *)
   By Hf we conclude that
     ∀ ε > 0, ∃ δ > 0, ∀ x ∈ ℝ, 0 < |x - c| < δ ⇒ |f x - L| < ε.

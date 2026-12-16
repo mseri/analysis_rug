@@ -1,8 +1,51 @@
+; HTML version of the formalization, promoted into docs/rocq.
+;
+;   dune build @doc
+;
+; 1. rocqdoc (configured in theories/dune) writes theories/RUG.Analysis.html.
+; 2. tools/rocq-types.sh asks Rocq for the types of all global names used
+;    in the theories and writes rocq-types.js, for the hover tooltips.
+; 3. soupault (see soupault.conf and plugins/) restyles the pages and marks
+;    Waterproof syntax; assets/ provides the stylesheet and the script.
+
+(rule
+ (targets rocq-types.js)
+ (deps
+  tools/rocq-types.sh
+  (glob_files_rec %{project_root}/theories/**.vo)
+  (glob_files_rec %{project_root}/theories/**.glob))
+ (action
+  (run bash tools/rocq-types.sh %{project_root}/theories rocq-types.js)))
+
+; soupault expects the site to be a plain relative directory (5.x mangles
+; output paths otherwise), so copy the rocqdoc output into ./site first.
+
+(rule
+ (targets
+  (dir site))
+ (deps %{project_root}/theories/RUG.Analysis.html)
+ (action
+  (run cp -R %{project_root}/theories/RUG.Analysis.html site)))
+
 (rule
  (alias doc)
  (targets
   (dir rocq))
  (mode promote)
- (deps %{project_root}/theories/RUG.Analysis.html)
+ (deps
+  site
+  soupault.conf
+  (source_tree plugins)
+  (source_tree templates)
+  assets/rocq.css
+  assets/rocq.js
+  rocq-types.js)
  (action
-  (run cp -r %{project_root}/theories/RUG.Analysis.html rocq)))
+  (progn
+   (run
+    soupault
+    --site-dir
+    site
+    --build-dir
+    rocq)
+   (run cp assets/rocq.css assets/rocq.js rocq-types.js rocq))))

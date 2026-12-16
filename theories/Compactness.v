@@ -268,7 +268,7 @@ Proof.
   By Habs_le and Hbounded'' it holds that
     - M ≤ a(phi(n0)) ∧ a(phi(n0)) ≤ M as (Hbounded_phi_n0).
 
-  (** Waterproof had a really hard time parsing the inequalities,
+  (* Waterproof had a really hard time parsing the inequalities,
       so we had to split them up in an inefficient way. *)
   We claim that - INR n0 <= a(phi(n0)) as (Hlower_n0).
   {
@@ -514,7 +514,7 @@ Proof.
       has_finite_subcover (fun n => centered_intervals n) K
     as (Ufinite_subcover).
 
-  (** The centered intervals form an open cover of [K]. *)
+  (* The centered intervals form an open cover of [K]. *)
   We claim that open_cover (fun n => centered_intervals n) K as (Ucover).
   {
     We need to show that open_cover (fun n => centered_intervals n) K.
@@ -559,7 +559,7 @@ Proof.
       (∀ x : ℝ, K x → ∃ i : ℕ, centered_intervals i x).
   }
 
-  (** Extract the finite subcover. *)
+  (* Extract the finite subcover. *)
   By Ucover and Ufinite_subcover it holds that
     has_finite_subcover (fun n => centered_intervals n) K as (Hfinite).
   By Hfinite it holds that
@@ -570,7 +570,7 @@ Proof.
     ∀ x : ℝ, K x → ∃ i : ℕ, In i I0 ∧ centered_intervals i x
     as (Hfinite_cover).
 
-  (** The largest index in the subcover gives a bound on [K]. *)
+  (* The largest index in the subcover gives a bound on [K]. *)
   We claim that ∃ m : ℝ, (∃ M : ℝ, ∀ x : ℝ, K x → (& m ≤ x ≤ M))
     as (Hbounded).
   {
@@ -705,7 +705,7 @@ Proof.
       open_cover U K → has_finite_subcover U K
     as (Icover).
 
-  (** We have to convert [K] into a type, and then each element of that type
+  (* We have to convert [K] into a type, and then each element of that type
       back into a real number using [proj1_sig]. *)
   Use U := (K_to_half_ball K x) in (Icover).
   It holds that
@@ -720,7 +720,7 @@ Proof.
     It holds that K_point K i = x as (equalx).
     We claim that K (K_point K i) as (IinK).
     {
-      (** Membership of [K_point K i] in [K] is the second projection of the
+      (* Membership of [K_point K i] in [K] is the second projection of the
           subtype element [i]. Waterproof automation cannot extract it (it
           fails to verify the goal even with [proj2_sig] as a hint), so we
           give the proof term directly. *)
@@ -762,7 +762,7 @@ Proof.
       Assume that K x0 as (xincluded).
       Choose i := make_K_index K x0 xincluded.
 
-      (** Here we use a little bit of Rocq to get Waterproof to recognise
+      (* Here we use a little bit of Rocq to get Waterproof to recognise
           that our different representations of elements of [K] are the
           same object. *)
       We claim that K_point K (make_K_index K x0 xincluded) = x0.
@@ -1043,10 +1043,10 @@ Proof.
   Because (phi_x) both ((∀ n : ℕ, (phi n < phi (S n))%nat)) as (phi_inc)
     and (K x ∧ (fun k => g (phi k)) ⟶ x).
 
-  (** We restate the ball statement from [x_ball] so that we can name it. *)
+  (* We restate the ball statement from [x_ball] so that we can name it. *)
   It holds that ∀ y ∈ (open_ball x r), y ∈ U j as (r_ball).
 
-  (** Step 1: [phi] is strictly increasing, hence [k ≤ phi k]. *)
+  (* Step 1: [phi] is strictly increasing, hence [k ≤ phi k]. *)
   We claim that ∀ k : ℕ, (k ≤ phi k)%nat as (phi_ge).
   {
     We use induction on k.
@@ -1063,21 +1063,21 @@ Proof.
       By step3 we conclude that (k + 1 ≤ phi (k + 1))%nat.
   }
 
-  (** Step 2: a threshold [M] for the radii [1/(n+1)]. *)
+  (* Step 2: a threshold [M] for the radii [1/(n+1)]. *)
   It holds that r / 2 > 0 as (rhalf_pos).
   By (archimedean_2 (r / 2) rhalf_pos) it holds that
     ∃ M : ℕ, 1 / (M + 1) < r / 2 as (arch_half).
   Obtain M according to (arch_half).
   It holds that / (M + 1) < r / 2.
 
-  (** Step 3: a threshold [N1] for the convergence, with [ε = r/2]. *)
+  (* Step 3: a threshold [N1] for the convergence, with [ε = r/2]. *)
   Use ε := (r / 2) in (g_lim_eps). { Indeed, r / 2 > 0. }
   It holds that ∃ N1 ∈ ℕ, ∀ k ≥ N1, |g (phi k) - x| < r / 2 as (half_tail).
   Obtain N1 according to (half_tail).
   It holds that
     ∀ k : ℕ, (k ≥ N1)%nat → |g (phi k) - x| < r / 2 as (Htail).
 
-  (** Step 4: an index [k] that is past both thresholds. *)
+  (* Step 4: an index [k] that is past both thresholds. *)
   We claim that ∃ k : ℕ, (k ≥ N1)%nat ∧ (k ≥ M)%nat as (big_k).
   {
     Choose k0 := (N1 + M)%nat.
@@ -1092,10 +1092,10 @@ Proof.
   Because (k_bounds) both ((k ≥ N1)%nat) as (k_N1)
     and ((k ≥ M)%nat) as (k_M).
 
-  (** Step 5: the subsequence term is within [r/2] of [x]. *)
+  (* Step 5: the subsequence term is within [r/2] of [x]. *)
   By (Htail k k_N1) it holds that |g (phi k) - x| < r / 2.
 
-  (** Step 6: the bad ball at index [phi k] has radius [< r/2]. *)
+  (* Step 6: the bad ball at index [phi k] has radius [< r/2]. *)
   By (phi_ge k) it holds that (k ≤ phi k)%nat as (k_phi).
   By (Nat.le_trans M k (phi k) k_M k_phi) it holds that
     (M ≤ phi k)%nat as (M_phi).
@@ -1107,7 +1107,7 @@ Proof.
     it holds that / (INR (phi k) + 1) ≤ / (INR M + 1).
   It holds that / (phi k + 1) < r / 2.
 
-  (** Step 7: the bad ball sits inside [V_r(x)]. *)
+  (* Step 7: the bad ball sits inside [V_r(x)]. *)
   We claim that
     ∀ y : ℝ, y ∈ open_ball (g (phi k)) (/ (phi k + 1)) → y ∈ open_ball x r
     as (ball_sub).
@@ -1125,7 +1125,7 @@ Proof.
     We conclude that y ∈ open_ball x r.
   }
 
-  (** Step 8: the contradiction. *)
+  (* Step 8: the contradiction. *)
   By (n_uncover (phi k)) it holds that
     ∀ i : Index, ∃ y : ℝ,
       y ∈ open_ball (g (phi k)) (/ (phi k + 1)) ∧ ¬ U i y
@@ -1169,7 +1169,7 @@ Proof.
     as (Hleb).
   We use induction on n0.
 
-  (** Base case: nothing lies below [a]. *)
+  (* Base case: nothing lies below [a]. *)
   + We first show the base case
       (∃ l : list Index, ∀ x : ℝ, K x → x < a + INR 0 * (δ / 2) →
         ∃ i : Index, In i l ∧ U i x).
@@ -1186,7 +1186,7 @@ Proof.
     rewrite INR0 in xlt.
     Contradiction.
 
-  (** Induction step. *)
+  (* Induction step. *)
   + We now show the induction step.
     Take n0 : ℕ.
     Assume that
@@ -1211,7 +1211,7 @@ Proof.
       (a + INR n0 * (δ / 2) ≤ x0 ∧ x0 < a + INR n0 * (δ / 2) + δ / 2)))
       as [Hex | Hnex].
 
-    (** The new piece is nonempty: add one index [i0] to the list. *)
+    (* The new piece is nonempty: add one index [i0] to the list. *)
     - Obtain x0 according to (Hex).
       It holds that
         K x0 ∧
@@ -1247,11 +1247,11 @@ Proof.
           We conclude that U i x.
 
       + Case (x ≥ a + INR n0 * (δ / 2)).
-        (** [x] and [x0] both lie in the new piece, so [|x - x0| < δ/2 < δ]. *)
+        (* [x] and [x0] both lie in the new piece, so [|x - x0| < δ/2 < δ]. *)
         Because (x0piece) both
           (a + INR n0 * (δ / 2) ≤ x0) and
           (x0 < a + INR n0 * (δ / 2) + δ / 2) as (x0upper).
-        (** The next step was really slow to verify, so we use Rocq
+        (* The next step was really slow to verify, so we use Rocq
             rewriting to speed it up. *)
         rewrite Nat.add_1_r in xlt.
         rewrite Hexp in xlt.
@@ -1277,7 +1277,7 @@ Proof.
         * We need to show that U i0 x.
           We conclude that U i0 x.
 
-    (** The new piece is empty: keep the old list. *)
+    (* The new piece is empty: keep the old list. *)
     - Choose l0 := l.
       We need to show that
         ∀ x : ℝ, K x → x < a + INR (n0 + 1)%nat * (δ / 2) →
@@ -1293,7 +1293,7 @@ Proof.
         By IHx we conclude that ∃ i : Index, In i l ∧ U i x.
 
       + Case (x ≥ a + INR n0 * (δ / 2)).
-        (** [x] would be a point of the empty piece: contradiction. *)
+        (* [x] would be a point of the empty piece: contradiction. *)
         rewrite Nat.add_1_r in xlt.
         rewrite Hexp in xlt.
         We claim that x < a + INR n0 * (δ / 2) + δ / 2.
@@ -1322,7 +1322,7 @@ Theorem compact_iff_finite_subcover (K : ℝ → Prop) :
     (forall (Index : Type) (U : Index → (ℝ → Prop)),
         open_cover U K → has_finite_subcover U K).
 Proof.
-  (** We use Rocq syntax here, as Waterproof could not identify the goals
+  (* We use Rocq syntax here, as Waterproof could not identify the goals
       properly. *)
   split.
   - intros Hseq Index U Hcover.

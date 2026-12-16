@@ -160,7 +160,7 @@ Proof.
     Take x ∈ (open_ball y r).
     By Hint' it holds that x ∈ (U i).
     It holds that U i x.
-    (** The next step helps Waterproof unfold the membership in the union. *)
+    (* The next step helps Waterproof unfold the membership in the union. *)
     It holds that ∃ j : Idx, U j x.
     We conclude that x ∈ (fun x => ∃ i : Idx, U i x).
 Qed.
@@ -217,7 +217,7 @@ Proof.
   We need to show that complement (fun x => a ≤ x ∧ x ≤ b) is _open_.
   We need to show that (fun x => ¬ (a ≤ x ∧ x ≤ b)) is _open_.
 
-  (** Two sets described by logically equivalent propositions are equal:
+  (* Two sets described by logically equivalent propositions are equal:
       this needs functional and propositional extensionality. The
       equivalence itself is essentially De Morgan's law. *)
   We claim that

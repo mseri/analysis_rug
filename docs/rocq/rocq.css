@@ -1,0 +1,235 @@
+/* Stylesheet for the rocqdoc pages of the formalization.
+   Visually matches the course pages (index.html): navy top bar, off-white
+   background, white cards, Georgia for prose and sans-serif for chrome. */
+
+:root {
+  --navy: #193352;
+  --navy-dark: #0e2035;
+  --accent: #5aabdc;
+  --bg: #f2f2ef;
+  --card: #fff;
+  --text: #1a1a1a;
+  --muted: #6a7f96;
+  --rule: #e3e8ee;
+  --code-bg: #f7f8fa;
+  /* Georgia, Menlo, Consolas, ... lack the Unicode subscript letters (ₙ, ₖ, ...),
+     and browsers do not always fall back to a font that has them (you get
+     boxes). --glyphs lists fonts with good coverage, per platform. */
+  --glyphs: system-ui, -apple-system, "Segoe UI", "Segoe UI Symbol", "Cambria Math", "DejaVu Sans", "Noto Sans", "Noto Sans Math";
+  --mono: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", var(--glyphs), monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, var(--glyphs), sans-serif;
+
+  /* Syntax colours */
+  --c-keyword: #8b2a6b;     /* Rocq vernacular: Lemma, Proof, Qed, fun, as */
+  --c-tactic: #a0461e;      /* Rocq tactics: intros, apply, ... */
+  --c-wp: #0b7285;          /* Waterproof: We need to show that, Take, ... */
+  --c-global: #193352;      /* definitions, lemmas, axioms */
+  --c-constr: #2b6a2f;      /* inductives, constructors, records */
+  --c-notation: #4a5563;
+  --c-comment: #7d8790;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", var(--glyphs), serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+/* ── Top bar ─────────────────────────────────────────────────────── */
+
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  background: var(--navy);
+  color: #e8eef4;
+  font: 500 0.88rem var(--sans);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+#topbar a { color: inherit; text-decoration: none; opacity: 0.88; }
+#topbar a:hover { opacity: 1; text-decoration: underline; }
+#topbar .tb-course { font-weight: 700; opacity: 1; }
+#topbar .tb-sep { opacity: 0.5; }
+#tb-page { overflow: hidden; text-overflow: ellipsis; }
+#tb-page:empty, #tb-page:empty + * { display: none; }
+#topbar .tb-links { margin-left: auto; display: flex; gap: 16px; font-size: 0.82rem; }
+
+/* ── Page layout ─────────────────────────────────────────────────── */
+
+#page { padding: 30px 16px 60px; }
+
+#main {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 6px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  padding: 30px 40px 36px;
+}
+@media (max-width: 700px) {
+  #page { padding: 12px 6px 40px; }
+  #main { padding: 18px 16px; }
+  #topbar .tb-links { display: none; }
+}
+
+#header:empty { display: none; }
+
+#footer {
+  max-width: 900px;
+  margin: 14px auto 0;
+  color: #888;
+  font: 0.78rem var(--sans);
+  text-align: center;
+}
+#footer hr { display: none; }
+#footer a { color: inherit; }
+
+/* ── Headings ────────────────────────────────────────────────────── */
+
+h1.libtitle {
+  margin: 0 0 0.4rem;
+  font: 700 0.72rem var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1, h2, h3, h4 { color: var(--navy); line-height: 1.3; font-weight: bold; }
+h1.section { font-size: 1.65rem; margin: 0.2rem 0 1rem; padding-bottom: 0.7rem; border-bottom: 2px solid #e8edf2; }
+h2.section { font-size: 1.3rem; margin: 2.2rem 0 0.7rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+h3.section { font-size: 1.1rem; margin: 1.6rem 0 0.5rem; }
+h4.section { font-size: 1rem; margin: 1.2rem 0 0.4rem; }
+
+/* ── Prose (literate comments) ───────────────────────────────────── */
+
+.doc { margin: 0.9rem 0; font-size: 1.02rem; }
+.doc .paragraph { height: 0.75em; }
+.doc ul.doclist { margin: 0.4em 0 0.4em 1.4em; padding: 0; }
+.doc li::marker { color: #1e4976; }
+.doc a { color: #1e4976; }
+.doc i, .doc em { color: #333; }
+
+.inlinecode {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  color: #1e3a5f;
+}
+
+/* ── Code blocks ─────────────────────────────────────────────────── */
+
+.code {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.code a { text-decoration: none; color: inherit; }
+.code a.idref:hover { text-decoration: underline; }
+
+/* Rocq tokens (kind in data-kind, see plugins/rocqdoc-code.lua) */
+.code .id[data-kind="keyword"] { color: var(--c-keyword); font-weight: 600; }
+.code .id[data-kind="tactic"] { color: var(--c-tactic); }
+.code .id[data-kind="definition"],
+.code .id[data-kind="lemma"],
+.code .id[data-kind="axiom"],
+.code .id[data-kind="abbreviation"],
+.code .id[data-kind="projection"] { color: var(--c-global); }
+.code .id[data-kind="inductive"],
+.code .id[data-kind="constructor"],
+.code .id[data-kind="record"] { color: var(--c-constr); }
+.code .id[data-kind="notation"] { color: var(--c-notation); }
+.code .id[data-kind="binder"] { font-style: italic; }
+.code .id[data-kind="library"] { color: var(--c-global); }
+
+/* The name being defined, e.g. the lemma name after "Lemma" */
+.code a[id] > .id[data-kind="lemma"],
+.code a[id] > .id[data-kind="definition"] { font-weight: 700; }
+
+/* Waterproof syntax, marked by docs/plugins/waterproof.lua */
+.wp { color: var(--c-wp); font-weight: 600; }
+.code .wp { font-family: var(--mono); }
+
+/* Plain (* ... *) comments in code: shown like comments */
+.code .comment {
+  color: var(--c-comment);
+  font-style: italic;
+}
+/* rocqdoc still parses [code] and indented lines inside comments into
+   tokens; show them as plain comment text, without syntax colouring. */
+.code .comment * {
+  color: inherit !important;
+  font: inherit !important;
+  background: none !important;
+  cursor: inherit !important;
+}
+
+/* ── Type tooltip (rocq.js) ──────────────────────────────────────── */
+
+#rocq-tooltip {
+  position: absolute;
+  z-index: 100;
+  max-width: min(640px, 92vw);
+  padding: 7px 10px;
+  background: var(--navy-dark);
+  color: #e8eef4;
+  border-radius: 5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  font: 0.8rem/1.45 var(--mono);
+  white-space: pre-wrap;
+  pointer-events: none;
+}
+#rocq-tooltip .tt-name { color: #9fd0f0; font-weight: 700; }
+#rocq-tooltip .tt-sep { color: #6a9dbe; }
+#rocq-tooltip[hidden] { display: none; }
+.code .has-type { cursor: help; }
+
+/* ── Table of contents page ──────────────────────────────────────── */
+
+#toc h2 { font-size: 1.1rem; margin: 1.6rem 0 0.3rem; }
+#toc h2:first-child { margin-top: 0; }
+#toc h2 a { color: var(--navy); text-decoration: none; }
+#toc ul.doclist { margin: 0.2em 0 0.2em 1.2em; padding: 0; list-style: none; }
+#toc ul.doclist li { margin: 0.15em 0; }
+#toc ul.doclist a { color: #1e4976; text-decoration: none; }
+#toc ul.doclist a:hover { text-decoration: underline; }
+#toc > ul.doclist > li > a { font-weight: bold; }
+
+/* ── Index page ──────────────────────────────────────────────────── */
+
+#main table { border-collapse: collapse; margin: 0.6rem 0 1rem; font: 0.85rem var(--sans); }
+#main table td { padding: 2px 6px; color: #bbb; }
+#main table td a { color: #1e4976; font-weight: 600; text-decoration: none; }
+#main table td:first-child { color: var(--muted); padding-right: 12px; }
+#index h2 { font-size: 1.15rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.2rem; }
+#index { font: 0.88rem/1.6 var(--sans); }
+#index a { color: #1e4976; text-decoration: none; }
+#index a:hover { text-decoration: underline; }
+#index h1 { font-size: 1.4rem; }
+
+/* ── Print ───────────────────────────────────────────────────────── */
+
+@media print {
+  html, body { background: #fff; }
+  #topbar, #footer, #rocq-tooltip { display: none !important; }
+  #page { padding: 0; }
+  #main { box-shadow: none; padding: 0; max-width: none; }
+  .code { white-space: normal; overflow: visible; break-inside: avoid; }
+}

@@ -287,7 +287,7 @@ Proof.
   Obtain x0 according to (Hfin).
   It holds that ¬ (∃ L : ℝ, ∑ (fun n => a n * x0 ^ n) ⟶ L).
   Define Conv := (fun r : ℝ => 0 ≤ r ∧ ∃ L : ℝ, ∑ (fun n => a n * r ^ n) ⟶ L).
-  (** [0 ∈ Conv]: at [0] the series reduces to [a₀]. *)
+  (* [0 ∈ Conv]: at [0] the series reduces to [a₀]. *)
   We claim that 0 ∈ Conv as (H0S).
   {
     By (power_series_at_zero a) it holds that ∑ (fun n => a n * 0 ^ n) ⟶ a 0%nat.
@@ -296,7 +296,7 @@ Proof.
     We need to show that 0 ≤ 0 ∧ ∃ L : ℝ, ∑ (fun n => a n * 0 ^ n) ⟶ L.
     We conclude that 0 ≤ 0 ∧ ∃ L : ℝ, ∑ (fun n => a n * 0 ^ n) ⟶ L.
   }
-  (** [|x₀|] is an upper bound for [Conv]. *)
+  (* [|x₀|] is an upper bound for [Conv]. *)
   We claim that |x0| is an _upper bound_ for Conv.
   {
     We need to show that ∀ r ∈ Conv, r ≤ |x0|.
@@ -346,7 +346,7 @@ Proof.
       Take x : ℝ. Assume that |x| < Rad0.
       We argue by contradiction.
       Assume that ¬ (∃ L : ℝ, ∑ (fun n => a n * x ^ n) ⟶ L).
-      (** Then [|x|] would be an upper bound for [Conv], below [Rad]. *)
+      (* Then [|x|] would be an upper bound for [Conv], below [Rad]. *)
       We claim that |x| is an _upper bound_ for Conv.
       {
         We need to show that ∀ r ∈ Conv, r ≤ |x|.
@@ -369,7 +369,7 @@ Proof.
         |x| > Rad0 → ¬ (∃ L : ℝ, ∑ (fun n => a n * x ^ n) ⟶ L).
       Take x : ℝ. Assume that |x| > Rad0.
       Assume that ∃ L : ℝ, ∑ (fun n => a n * x ^ n) ⟶ L as (Hc).
-      (** A point strictly between [Rad] and [|x|] would lie in [Conv]. *)
+      (* A point strictly between [Rad] and [|x|] would lie in [Conv]. *)
       Define r := (|x| + Rad) / 2.
       It holds that 0 ≤ r as (Hr0).
       By (Rabs_pos_eq r Hr0) it holds that |r| = r.
@@ -568,7 +568,7 @@ Lemma abel_lemma_bounded_partial_sums (a b : ℕ → ℝ) (n : ℕ) (M : ℝ)
     (Hbound : ∀ k : ℕ, Rabs (sum_f_R0 b k) ≤ M) :
     Rabs (sum_f_R0 (fun k => a k * b k) n) ≤ a 0%nat * M.
 Proof.
-  (** The weighted sum of the partial sums telescopes. *)
+  (* The weighted sum of the partial sums telescopes. *)
   We claim that ∀ m : ℕ,
     |sum_f_R0 (fun k => (a (S k) - a k) * sum_f_R0 b k) m| ≤ (a 0%nat - a (S m)) * M
     as (Htel).
@@ -651,13 +651,13 @@ Proof.
       It holds that |a (S m) * sum_f_R0 b (S m)| ≤ a (S m) * M.
       By (Htel m) it holds that
         |sum_f_R0 (fun k => (a (S k) - a k) * sum_f_R0 b k) m| ≤ (a 0%nat - a (S m)) * M.
-      (** The next step helps Waterproof rewrite the partial sum inside the absolute value
+      (* The next step helps Waterproof rewrite the partial sum inside the absolute value
           using the summation by parts formula. *)
       It holds that |sum_f_R0 (fun k => a k * b k) (S m)|
         = |a (S m) * sum_f_R0 b (S m) + - sum_f_R0 (fun k => (a (S k) - a k) * sum_f_R0 b k) m|.
       It holds that |sum_f_R0 (fun k => a k * b k) (S m)| ≤ a 0%nat * M.
       It holds that (m + 1 = S m)%nat as (En).
-      (** The next step helps Waterproof replace the index [m + 1] by [S m] inside the sum. *)
+      (* The next step helps Waterproof replace the index [m + 1] by [S m] inside the sum. *)
       By En it holds that
         sum_f_R0 (fun k => a k * b k) (Nat.add m 1) = sum_f_R0 (fun k => a k * b k) (S m).
       We conclude that |sum_f_R0 (fun k => a k * b k) (Nat.add m 1)| ≤ a 0%nat * M.
@@ -727,7 +727,7 @@ Proof.
   By (sum_eq _ _ p Hcomm) it holds that
     sum_f_R0 (fun i => c (Nat.add m (S i)) * t ^ (Nat.add m (S i))) p
     = sum_f_R0 (fun i => t ^ (Nat.add m (S i)) * c (Nat.add m (S i))) p.
-  (** The weights [t^{m+1+k}] are nonnegative and decreasing. *)
+  (* The weights [t^{m+1+k}] are nonnegative and decreasing. *)
   We claim that ∀ k : ℕ, 0 ≤ t ^ (Nat.add m (S (S k)))
       ∧ t ^ (Nat.add m (S (S k))) ≤ t ^ (Nat.add m (S k)) as (Hdec).
   {
@@ -741,7 +741,7 @@ Proof.
     We conclude that 0 ≤ t ^ (Nat.add m (S (S k)))
       ∧ t ^ (Nat.add m (S (S k))) ≤ t ^ (Nat.add m (S k)).
   }
-  (** The partial sums of the shifted coefficients are bounded by [M]. *)
+  (* The partial sums of the shifted coefficients are bounded by [M]. *)
   We claim that ∀ k : ℕ, |sum_f_R0 (fun i => c (Nat.add m (S i))) k| ≤ M as (Hbound).
   {
     Take k : ℕ.
@@ -756,7 +756,7 @@ Proof.
         (fun i => c (Nat.add m (S i))) p M Hdec Hbound) it holds that
     |sum_f_R0 (fun i => t ^ (Nat.add m (S i)) * c (Nat.add m (S i))) p|
       ≤ t ^ (Nat.add m 1) * M.
-  (** Finally [t^{m+1} ≤ 1] and [M ≥ 0]. *)
+  (* Finally [t^{m+1} ≤ 1] and [M ≥ 0]. *)
   By (pow_le t (Nat.add m 1) Ht0) it holds that 0 ≤ t ^ (Nat.add m 1).
   By (pow_incr t 1 (Nat.add m 1) (conj Ht0 Ht1)) it holds that
     t ^ (Nat.add m 1) ≤ 1 ^ (Nat.add m 1).
@@ -833,7 +833,7 @@ Theorem abel_theorem (a : ℕ → ℝ) (Rad : ℝ) (HR : Rad > 0)
       converges_uniformly (fun N x => sum_f_R0 (fun n => a n * x ^ n) N) g
         (fun x => 0 ≤ x ∧ x ≤ Rad).
 Proof.
-  (** The series at the endpoint is Cauchy. *)
+  (* The series at the endpoint is Cauchy. *)
   Obtain L according to (Hend).
   We claim that ∃ L0 ∈ ℝ, partial_sums (fun n => a n * Rad ^ n) ⟶ L0.
   { Choose L0 := L. { Indeed, L0 ∈ ℝ. }
@@ -842,7 +842,7 @@ Proof.
     ∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n ≥ N1, ∀ m ≥ N1,
       |partial_sums (fun n => a n * Rad ^ n) n - partial_sums (fun n => a n * Rad ^ n) m| < ε
     as (Hcauchy).
-  (** It suffices to show that the partial sums are uniformly Cauchy. *)
+  (* It suffices to show that the partial sums are uniformly Cauchy. *)
   By (uniform_cauchy_criterion (fun N x => sum_f_R0 (fun n => a n * x ^ n) N)
         (fun x => 0 ≤ x ∧ x ≤ Rad)) it suffices to show that
     ∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n ≥ N1, ∀ m ≥ N1, ∀ x ∈ (fun x => 0 ≤ x ∧ x ≤ Rad),
@@ -857,7 +857,7 @@ Proof.
   It holds that ∀ n ≥ N1, ∀ m ≥ N1,
       |partial_sums (fun n => a n * Rad ^ n) n - partial_sums (fun n => a n * Rad ^ n) m|
         < ε / 2 as (HN1).
-  (** Abel's lemma bounds every tail starting beyond [N1] by [ε/2]. *)
+  (* Abel's lemma bounds every tail starting beyond [N1] by [ε/2]. *)
   We claim that ∀ m : ℕ, (m ≥ N1)%nat → ∀ p : ℕ, ∀ x : ℝ, 0 ≤ x → x ≤ Rad →
     |sum_f_R0 (fun j => a j * x ^ j) (Nat.add m (S p))
       - sum_f_R0 (fun j => a j * x ^ j) m| ≤ ε / 2 as (Htail).
@@ -980,7 +980,7 @@ Proof.
   It holds that r < Rad as (HrR).
   It holds that |x| < r as (Hxr).
   It holds that - r < r as (Hab).
-  (** The derived series converges uniformly on [[-r, r]] to [h]. *)
+  (* The derived series converges uniformly on [[-r, r]] to [h]. *)
   We claim that ∀ y : ℝ, |y| < Rad →
     ∃ L : ℝ, ∑ (fun n => INR (S n) * a (S n) * y ^ n) ⟶ L as (Hconv').
   {
@@ -1030,7 +1030,7 @@ Proof.
     By Heq we conclude that
       |sum_f_R0 (fun k => INR (S k) * a (S k) * y ^ k) n - h y| < ε.
   }
-  (** The shifted partial sums [S_{N+1}] have the derived partial sums as derivatives. *)
+  (* The shifted partial sums [S_{N+1}] have the derived partial sums as derivatives. *)
   We claim that ∀ n ∈ ℕ, ∀ y ∈ ℝ, - r ≤ y → y ≤ r →
     ∃ Hd : derivable_pt ((fun N z => sum_f_R0 (fun k => a k * z ^ k) (S N)) n) y,
       derive_pt ((fun N z => sum_f_R0 (fun k => a k * z ^ k) (S N)) n) y Hd
@@ -1042,7 +1042,7 @@ Proof.
         derive_pt ((fun N z => sum_f_R0 (fun k => a k * z ^ k) (S N)) n) y Hd
         = (fun N z => sum_f_R0 (fun k => INR (S k) * a (S k) * z ^ k) N) n y.
   }
-  (** The shifted partial sums converge at [0]. *)
+  (* The shifted partial sums converge at [0]. *)
   It holds that |0| < Rad as (H0R).
   By (Hsum 0 H0R) it holds that ∑ (fun k => a k * 0 ^ k) ⟶ g 0 as (Hg0).
   By (shift_converges _ (g 0) Hg0) it holds that
@@ -1061,7 +1061,7 @@ Proof.
     We conclude that - r ≤ 0 ∧ 0 ≤ r ∧
       ∃ L : ℝ, (fun n => (fun N z => sum_f_R0 (fun k => a k * z ^ k) (S N)) n 0) ⟶ L.
   }
-  (** Apply the differentiability theorem. *)
+  (* Apply the differentiability theorem. *)
   By (uniform_differentiability_theorem
         (fun N z => sum_f_R0 (fun k => a k * z ^ k) (S N))
         (fun N z => sum_f_R0 (fun k => INR (S k) * a (S k) * z ^ k) N)
@@ -1076,7 +1076,7 @@ Proof.
       (fun z => - r ≤ z ∧ z ≤ r) as (HGu).
   It holds that ∀ z : ℝ, - r < z → z < r →
       ∃ Hd : derivable_pt G z, derive_pt G z Hd = h z as (HGd).
-  (** The limit [G] agrees with [g] on [(-r, r)]. *)
+  (* The limit [G] agrees with [g] on [(-r, r)]. *)
   We claim that ∀ z : ℝ, - r < z < r → G z = g z as (Hagree).
   {
     Take z : ℝ. Assume that - r < z < r.
@@ -1090,7 +1090,7 @@ Proof.
       (fun n => sum_f_R0 (fun k => a k * z ^ k) (S n)) ⟶ G z as (HGz).
     By (limit_unique _ (G z) (g z) HGz Hgz') we conclude that G z = g z.
   }
-  (** Transfer the derivative from [G] to [g]. *)
+  (* Transfer the derivative from [G] to [g]. *)
   By (Rabs_def2 x r Hxr) it holds that x < r ∧ - r < x.
   It holds that - r < x as (Hx1).
   It holds that x < r as (Hx2).
@@ -1132,7 +1132,7 @@ Proof.
   By (S_INR n) it holds that INR (S n) = INR n + 1.
   By (pos_INR n) it holds that 0 ≤ INR n.
   By (pow_le u n) it holds that 0 ≤ u ^ n.
-  (** [(n+1) ≤ C·(1 + n h) ≤ C·(1+h)ⁿ]. *)
+  (* [(n+1) ≤ C·(1 + n h) ≤ C·(1+h)ⁿ]. *)
   It holds that INR n * hh * / hh = INR n.
   It holds that INR (S n) ≤ Cb * (1 + INR n * hh).
   It holds that 0 ≤ Cb.
@@ -1228,7 +1228,7 @@ Proof.
   It holds that t < Rad.
   It holds that 0 < t as (Ht0).
   It holds that |x| < s.
-  (** The terms [aₙ tⁿ] are bounded, since the series converges at [t]. *)
+  (* The terms [aₙ tⁿ] are bounded, since the series converges at [t]. *)
   By (Rabs_pos_eq t) it holds that |t| = t.
   It holds that |t| < Rad as (HtR').
   By (Hsum t HtR') it holds that ∑ (fun n => a n * t ^ n) ⟶ g t as (Hgt).
@@ -1239,7 +1239,7 @@ Proof.
   It holds that (∃ M ∈ ℝ, M > 0 ∧ ∀ n ∈ ℕ, | a n * t ^ n | ≤ M).
   Obtain such an M.
   It holds that ∀ n ∈ ℕ, |a n * t ^ n| ≤ M as (HMb).
-  (** The ratios [u = s/t] and [q = |x|/s] are in [[0, 1)]. *)
+  (* The ratios [u = s/t] and [q = |x|/s] are in [[0, 1)]. *)
   Define u := s / t.
   By (Rinv_r t) it holds that t * / t = 1.
   It holds that s = u * t as (Hsu).
@@ -1256,7 +1256,7 @@ Proof.
   Obtain Cb according to (HCb).
   It holds that ∀ n : ℕ, INR (S n) * u ^ n ≤ Cb as (HC).
   It holds that 0 ≤ u as (Hu0').
-  (** Termwise comparison with a geometric series. *)
+  (* Termwise comparison with a geometric series. *)
   We claim that ∀ n ∈ ℕ, |INR (S n) * a (S n) * x ^ n|
       ≤ sprod (fun n ↦ q ^ n) (Cb * M / t) n as (Hle).
   {
@@ -1306,7 +1306,7 @@ Theorem power_series_infinitely_differentiable
     (a : ℕ → ℝ) (g : ℝ → ℝ) (Rad : ℝ) (HR : Rad > 0) (Hsum : is_series_sum a g Rad) :
     (∀ x : ℝ, Rabs x < Rad → ∃ l : ℝ, derivable_pt_lim g x l) ∧ a 0%nat = g 0.
 Proof.
-  (** Name the sum [h] of the derived series: by uniqueness of limits there
+  (* Name the sum [h] of the derived series: by uniqueness of limits there
       is exactly one candidate value at each point (we put [0] outside the disc). *)
   We claim that ∀ y : ℝ, exists! L : ℝ,
     (|y| < Rad ∧ ∑ (fun n => INR (S n) * a (S n) * y ^ n) ⟶ L) ∨ (¬ (|y| < Rad) ∧ L = 0)
@@ -1388,7 +1388,7 @@ Proof.
   }
   We show both statements.
   - We need to show that ∀ x : ℝ, |x| < Rad → ∃ l : ℝ, derivable_pt_lim g x l.
-    (** This is term-by-term differentiation. *)
+    (* This is term-by-term differentiation. *)
     Take x : ℝ. Assume that |x| < Rad as (Hx).
     By (power_series_termwise_derivative a g h Rad HR Hsum Hder x Hx) it holds that
       ∃ Hd : derivable_pt g x, derive_pt g x Hd = h x as (Hd).
@@ -1398,7 +1398,7 @@ Proof.
     Choose l := h x.
     We conclude that derivable_pt_lim g x l.
   - We need to show that a 0%nat = g 0.
-    (** At [0] the series reduces to [a₀]. *)
+    (* At [0] the series reduces to [a₀]. *)
     It holds that |0| < Rad as (H0).
     By (Hsum 0 H0) it holds that ∑ (fun n => a n * 0 ^ n) ⟶ g 0 as (Hg0).
     By (power_series_at_zero a) it holds that ∑ (fun n => a n * 0 ^ n) ⟶ a 0%nat as (Ha0).

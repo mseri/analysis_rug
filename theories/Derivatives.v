@@ -233,7 +233,7 @@ Proof.
   (* Power rule with [n = 2]. *)
   By derive_pt_pow it holds that
     derive_pt (fun y => y ^ 2) x0 (derivable_pt_pow 2 x0) = INR 2 * x0 ^ (2 - 1).
-  (** The next two steps help Waterproof simplify [INR 2 * x0 ^ (2 - 1)] to [2 * x0]. *)
+  (* The next two steps help Waterproof simplify [INR 2 * x0 ^ (2 - 1)] to [2 * x0]. *)
   It holds that INR 2 = 2.
   It holds that x0 ^ (2 - 1) = x0.
   We conclude that
@@ -359,7 +359,7 @@ Theorem darboux_theorem (h : ℝ → ℝ) (a b v : ℝ) (Hab : a < b)
     (Hvb : v < derive_pt h b (Hd b)) :
     ∃ c, a < c ∧ c < b ∧ derive_pt h c (Hd c) = v.
 Proof.
-  (** The auxiliary function [φ(x) = h(x) - v·x] has [φ' = h' - v]. *)
+  (* The auxiliary function [φ(x) = h(x) - v·x] has [φ' = h' - v]. *)
   We claim that ∀ y : ℝ, derivable_pt_lim (fun x => h x - v * x) y (derive_pt h y (Hd y) - v)
     as (Hphi).
   {
@@ -375,7 +375,7 @@ Proof.
     By E1 we conclude that
       derivable_pt_lim (fun x => h x - v * x) y (derive_pt h y (Hd y) - v).
   }
-  (** [φ] is continuous, so it attains a minimum on [[a, b]]. *)
+  (* [φ] is continuous, so it attains a minimum on [[a, b]]. *)
   We claim that ∀ x, a ≤ x ∧ x ≤ b → continuity_pt (fun x => h x - v * x) x as (Hcont).
   {
     Take x : ℝ. Assume that a ≤ x ∧ x ≤ b.
@@ -392,7 +392,7 @@ Proof.
   It holds that c ≤ b.
   It holds that ∀ x, a ≤ x ∧ x ≤ b → h c - v * c ≤ h x - v * x as (Hminc).
   It holds that b - a > 0 as (Hba).
-  (** The minimum is not at [a], because [φ'(a) < 0]. *)
+  (* The minimum is not at [a], because [φ'(a) < 0]. *)
   We claim that a < c as (Hac').
   {
     We argue by contradiction.
@@ -409,7 +409,7 @@ Proof.
     By Eca it holds that h a - v * a ≤ h (a + k) - v * (a + k).
     Contradiction.
   }
-  (** The minimum is not at [b], because [φ'(b) > 0]. *)
+  (* The minimum is not at [b], because [φ'(b) > 0]. *)
   We claim that c < b as (Hcb').
   {
     We argue by contradiction.
@@ -426,7 +426,7 @@ Proof.
     By Ecb it holds that h b - v * b ≤ h (b - k) - v * (b - k).
     Contradiction.
   }
-  (** At the interior minimum, [φ'(c) = 0] (Fermat). *)
+  (* At the interior minimum, [φ'(c) = 0] (Fermat). *)
   Define Hdc := @exist ℝ (fun l : ℝ => derivable_pt_abs (fun x => h x - v * x) c l)
     (derive_pt h c (Hd c) - v) (Hphi c).
   We claim that ∀ x : ℝ, a < x → x < b → h c - v * c ≤ h x - v * x as (Hmin').
@@ -502,7 +502,7 @@ Theorem nowhere_differentiable_function :
       (∀ x : ℝ, continuity_pt f x) ∧
       (∀ x : ℝ, ¬ (∃ l : ℝ, derivable_pt_lim f x l)).
 Proof.
-  (** Proving this in Wateproof remains challenging and time-consuming,
+  (* Proving this in Wateproof remains challenging and time-consuming,
       so we decided to postpone it to a future update. *)
   Admitted.
 
@@ -519,7 +519,7 @@ Lemma positive_derivative_strictly_increasing (psi : ℝ → ℝ) (Hd : derivabl
     (Hderiv_pos : ∀ x : ℝ, a < x ∧ x < v → 0 < derive_pt psi x (Hd x)) :
     ∀ x ∈ ℝ, ∀ y ∈ ℝ, a ≤ x → x < y → y ≤ v → psi x < psi y.
 Proof.
-  (** This is Stdlib's [derive_increasing_interv]. *)
+  (* This is Stdlib's [derive_increasing_interv]. *)
   Take x ∈ ℝ. Take y ∈ ℝ.
   Assume that a ≤ x.
   Assume that x < y as (Hxy).

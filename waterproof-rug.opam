@@ -11,6 +11,7 @@ depends: [
   "rocq-core"
   "rocq-stdlib"
   "rocq-waterproof" {>= "3.1.1+9.1"}
+  "soupault" {with-doc & >= "5.0"}
   "odoc" {with-doc}
 ]
 build: [

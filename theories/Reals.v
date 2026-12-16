@@ -51,7 +51,7 @@ Proof.
 
   - We need to show that s is the _supremum_ of A ⇨ ∀ ε > 0, ∃ a ∈ A, s - ε < a.
     Assume that s is the _supremum_ of A as (Hsup).
-    (** Withouth the following line, Waterproof would need a few
+    (* Withouth the following line, Waterproof would need a few
        seconds to be able to confirm the claim at line 65. *)
     By Hsup it holds that
       (s is an _upper bound_ for A)
@@ -66,7 +66,7 @@ Proof.
     It holds that ∀ x ∈ A, x ≤ s - ε.
     It holds that s - ε is an _upper bound_ for A as (Hubs_eps).
 
-    (** [any_upp_bd_ge_sup] is in Waterproof, can you guess what it says? *)
+    (* [any_upp_bd_ge_sup] is in Waterproof, can you guess what it says? *)
     By Hubs_eps and any_upp_bd_ge_sup it holds that s ≤ s - ε.
     It holds that ¬ (s ≤ s - ε).
     Contradiction.
@@ -124,7 +124,7 @@ Proof.
     It holds that ∀ x ∈ A, i + ε ≤ x as (Hnotlb).
     By (Hnotlb) it holds that i + ε is a _lower bound_ for A.
 
-    (** [any_upp_bd_ge_sup] is in Waterproof, can you guess what it says? *)
+    (* [any_upp_bd_ge_sup] is in Waterproof, can you guess what it says? *)
     By any_low_bd_le_inf it holds that i + ε ≤ i.
     It holds that ¬ (i + ε ≤ i).
     Contradiction.
@@ -170,7 +170,7 @@ Proof.
     Assume that (m ≤ 0)%nat.
     It holds that (m = 0)%nat.
 
-    (** This claim is not strictly necessary but helps speeding up
+    (* This claim is not strictly necessary but helps speeding up
         the proof checker, similarly as before. *)
     It holds that a m = a 0%nat.
     We conclude that a m ≤ a 0%nat.
@@ -254,7 +254,7 @@ Proof.
     Either (n ≤ k)%nat or (k ≤ n)%nat.
 
     - Case (n ≤ k)%nat.
-      (** [nondecr_ge: ∀ a,
+      (* [nondecr_ge: ∀ a,
             ∀ n ∈ ℕ, a(n) ≤ a((n + 1)%nat)
             ⇨ ∀ n ∈ ℕ, ∀ m ∈ ℕ, (m ≤ n)%nat ⇨ a(m) ≤ a(n)] *)
       By nondecr_ge it holds that a n ≤ a k.
@@ -281,7 +281,7 @@ Proof.
     We conclude that a 0%nat = a n.
   }
 
-  (** [R_complete] is the name in the Waterproof.Analysis.SupAndInf
+  (* [R_complete] is the name in the Waterproof.Analysis.SupAndInf
      module of the axiom of completeness *)
   By R_complete it holds that ∃ x ∈ ℝ, x is the _supremum_ of A.
   Obtain such an x.
@@ -319,7 +319,7 @@ Qed.
 (** For any [x : ℝ], there exists a natural number [n] with [n > x]. *)
 Lemma archimedean_1 (x : ℝ) : ∃ n : ℕ, INR n > x.
 Proof.
-  (** This is tricky to formalize due to the use of subsets.
+  (* This is tricky to formalize due to the use of subsets.
      If you are curious about how it can be done in Rocq,
      have a look at [archimedN] in [Waterproof.Libs.Reals.ArchimedN] *)
   By archimedN we conclude that ∃ n : ℕ, INR n > x.
@@ -328,7 +328,7 @@ Qed.
 (** For any [y > 0], there exists [n : ℕ] with [1/(n+1) < y]. *)
 Lemma archimedean_2 (y : ℝ) (Hy : y > 0) : ∃ n : ℕ, 1 / (n + 1) < y.
 Proof.
-  (** Look at the way we use the division: in Rocq it is defined
+  (* Look at the way we use the division: in Rocq it is defined
       as [x / y  :=  x  *  / y]. Where [/ y] denotes the reciprocal
       of [y]. *)
   It holds that 0 < / y.
@@ -408,7 +408,7 @@ Qed.
 (** [|xy| = |x| |y|]. *)
 Lemma abs_mult (x y : ℝ) : |x * y| = |x| * |y|.
 Proof.
-  (** All these properties are already in Rocq or Waterproof,
+  (* All these properties are already in Rocq or Waterproof,
       but it can be a good exercise to try and prove it explicitly
       as we did for [abs_eq_max] *)
   By Rabs_mult we conclude that |x * y| = |x| * |y|.
@@ -432,7 +432,7 @@ Qed.
 Lemma reverse_triangle_inequality (x y : ℝ) :
   Rabs (|x| - |y|) ≤ |x - y|.
 Proof.
-  (** If you want to nest absolute values, you need to be
+  (* If you want to nest absolute values, you need to be
       careful with parentheses. Under the curtains, Rocq is
       replacing any [|x|] with [Rabs x] *)
   By Rabs_triang_inv2 we conclude that
@@ -515,12 +515,12 @@ Proof.
   It holds that
     IZR (up ((n + 1) * lo)) < (n + 1) * hi.
 
-  (** Therefore we have an integer satisfying both bounds *)
+  (* Therefore we have an integer satisfying both bounds *)
   Define m := up ((n + 1) * lo).
   It holds that IZR m > (n + 1) * lo.
   It holds that IZR m < (n + 1) * hi.
 
-  (** Now construct the rational p/q *)
+  (* Now construct the rational p/q *)
   Choose p := m.
   Choose q := Z.of_nat (n + 1)%nat. It holds that (q > 0)%Z.
 
@@ -646,7 +646,7 @@ Proof.
   It holds that (q <> 0)%Z as (Hq0).
   It holds that sqrt 2 = IZR p / IZR q as (Hsqrt).
   By (eq_IZR_contrapositive q 0%Z Hq0) it holds that IZR q ≠ 0 as (HIq).
-  (** The next two steps help Waterproof cancel the division by [IZR q]; the automation
+  (* The next two steps help Waterproof cancel the division by [IZR q]; the automation
       cannot reason about inverses on its own. *)
   By Hsqrt it holds that sqrt 2 * IZR q = IZR p / IZR q * IZR q.
   By (Rmult_inv_r_id_l (IZR q) (IZR p) HIq) it holds that

@@ -32,7 +32,7 @@ Lemma integral_bound_sup (f : ℝ → ℝ) (a b M : ℝ) (Hab : a ≤ b)
     (HM : ∀ x : ℝ, a ≤ x ∧ x ≤ b → f x ≤ M) :
     RiemannInt prf ≤ (b - a) * M.
 Proof.
-  (** Compare with the constant function [M] and evaluate its integral. The
+  (* Compare with the constant function [M] and evaluate its integral. The
       comparison is an inequality of [RiemannInt] terms, on which Waterproof
       automation does not finish within minutes (even with the lemma fully
       applied), so it is done with [apply]/[exact]. *)
@@ -54,7 +54,7 @@ Lemma integral_order (f g : ℝ → ℝ) (a b : ℝ) (Hab : a ≤ b)
     (Hle : ∀ x : ℝ, a ≤ x ∧ x ≤ b → f x ≤ g x) :
     RiemannInt prf ≤ RiemannInt prg.
 Proof.
-  (** [By integral_monotone we conclude that …] does not finish within
+  (* [By integral_monotone we conclude that …] does not finish within
       minutes on this [RiemannInt] goal, so we give the proof term directly. *)
   exact (integral_monotone f g a b Hab prf prg Hle).
 Qed.
@@ -69,7 +69,7 @@ Lemma integral_abs_le (f : ℝ → ℝ) (a b : ℝ) (Hab : a ≤ b)
     ∃ prabs : Riemann_integrable (fun x => Rabs (f x)) a b,
       Rabs (RiemannInt prf) ≤ RiemannInt prabs.
 Proof.
-  (** [RiemannInt_P16] gives integrability of [|f|], [RiemannInt_P17] the
+  (* [RiemannInt_P16] gives integrability of [|f|], [RiemannInt_P17] the
       bound. The bound is a [RiemannInt] inequality, on which Waterproof
       automation does not finish within minutes, so we give the proof term
       directly. *)
@@ -97,7 +97,7 @@ Lemma integral_additive (f : ℝ → ℝ) (a b c : ℝ)
     (pr3 : Riemann_integrable f a c) :
     RiemannInt pr3 = RiemannInt pr1 + RiemannInt pr2.
 Proof.
-  (** Stdlib's Chasles relation. Waterproof automation does not finish within
+  (* Stdlib's Chasles relation. Waterproof automation does not finish within
       minutes on this [RiemannInt] equality, so we use [symmetry] and the
       proof term. *)
   symmetry.

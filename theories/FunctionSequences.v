@@ -53,12 +53,12 @@ Proof.
   It holds that (n > n1)%nat.
   It holds that INR n > INR n1.
   It holds that INR n > 0.
-  (** First we turn the choice of [n1] into [|x| < n·ε]. *)
+  (* First we turn the choice of [n1] into [|x| < n·ε]. *)
   It holds that | x | / ε < n.
   It holds that | x | = (| x | / ε) * ε.
   By Rmult_lt_compat_r it holds that (| x | / ε) * ε < n * ε.
   It holds that | x | < n * ε.
-  (** Then we divide by [n > 0]. *)
+  (* Then we divide by [n > 0]. *)
   It holds that | n | = n.
   By Rabs_mult it holds that | x * / n | = | x | * | / n |.
   By Rabs_inv it holds that | / n | = / | n |.
@@ -81,7 +81,7 @@ Lemma uniform_implies_pointwise (fn : ℕ → ℝ → ℝ) (g : ℝ → ℝ) (A 
     (H : converges_uniformly fn g A) :
     converges_pointwise fn g A.
 Proof.
-  (** This is proved in [Analysis.Lib.UniformConvergence]. *)
+  (* This is proved in [Analysis.Lib.UniformConvergence]. *)
   By RUG.Analysis.Lib.UniformConvergence.uniform_implies_pointwise
     we conclude that converges_pointwise fn g A.
 Qed.
@@ -122,7 +122,7 @@ Proof.
         | fn n x - fn m x | < ε) ⇨ ∃ g : ℝ → ℝ, converges_uniformly fn g A.
     Assume that ∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n ≥ N1, ∀ m ≥ N1, ∀ x ∈ A,
       | fn n x - fn m x | < ε as (Hcauchy).
-    (** For each [x ∈ A] the sequence [fₙ(x)] is Cauchy, hence convergent. *)
+    (* For each [x ∈ A] the sequence [fₙ(x)] is Cauchy, hence convergent. *)
     We claim that ∀ x ∈ A, ∃ L ∈ ℝ, (fun n => fn n x) ⟶ L as (Hpt).
     {
       Take x ∈ A.
@@ -142,8 +142,8 @@ Proof.
       By cauchy_is_convergent we conclude that
         ∃ L ∈ ℝ, (fun n => fn n x) ⟶ L.
     }
-    (** We choose [g(x)] as the limit of [fₙ(x)] for [x ∈ A], and [0] elsewhere. *)
-    (** Remark: here we need to deal with [x ∉ A] due to the way we conveniently
+    (* We choose [g(x)] as the limit of [fₙ(x)] for [x ∈ A], and [0] elsewhere. *)
+    (* Remark: here we need to deal with [x ∉ A] due to the way we conveniently
         defined [g], as a total function [ℝ → ℝ]: [unique_choice] needs exactly
         one value at every [x]. We can probably circumvent this by using
         [choice] (from [Logic.ClassicalChoice]), shifting the complexity to the
@@ -220,7 +220,7 @@ Proof.
     Because (Hgx) either (x ∈ A ∧ (fun m => fn m x) ⟶ g x)
       or (¬ x ∈ A ∧ g x = 0) holds.
     - Case (x ∈ A ∧ (fun m => fn m x) ⟶ g x).
-      (** We compare [fₙ(x)] with [fₘ(x)] for some large [m]. *)
+      (* We compare [fₙ(x)] with [fₘ(x)] for some large [m]. *)
       It holds that ∃ M ∈ ℕ, ∀ m ≥ M, | fn m x - g x | < ε / 2 as (HM).
       Obtain such an M.
       Define m := Nat.max N1 M.
@@ -259,13 +259,13 @@ Theorem uniform_limit_continuous (fn : ℕ → ℝ → ℝ) (g : ℝ → ℝ) (A
 Proof.
   Take ε > 0.
   It holds that ε / 3 > 0.
-  (** Step 1: one [f_N] is uniformly [ε/3]-close to [g] on [A]. *)
+  (* Step 1: one [f_N] is uniformly [ε/3]-close to [g] on [A]. *)
   By Hunif it holds that ∃ N1 ∈ ℕ, ∀ n : ℕ, (n ≥ N1)%nat →
     ∀ x ∈ A, | fn n x - g x | < ε / 3 as (HN).
   Obtain such an N1.
   It holds that (N1 ≥ N1)%nat.
   By HN it holds that ∀ x ∈ A, | fn N1 x - g x | < ε / 3 as (HN1).
-  (** Step 2: continuity of [f_N] at [a]. *)
+  (* Step 2: continuity of [f_N] at [a]. *)
   By Hfn it holds that ∃ δ > 0, ∀ x ∈ A, | x - a | < δ →
     | fn N1 x - fn N1 a | < ε / 3 as (Hδ).
   Obtain such a δ.
@@ -276,7 +276,7 @@ Proof.
   By Hδ it holds that | fn N1 x - fn N1 a | < ε / 3.
   By HN1 it holds that | fn N1 x - g x | < ε / 3.
   By HN1 it holds that | fn N1 a - g a | < ε / 3.
-  (** Step 3: the [ε/3]-argument. *)
+  (* Step 3: the [ε/3]-argument. *)
   It holds that | g x - fn N1 x | = | fn N1 x - g x |.
   It holds that
     | g x - g a | = | (g x - fn N1 x) + ((fn N1 x - fn N1 a) + (fn N1 a - g a)) |.
@@ -303,7 +303,7 @@ Theorem weierstrass_M_test (fn : ℕ → ℝ → ℝ) (M : ℕ → ℝ) (A : sub
     (HM : ∃ L ∈ ℝ, (fun n => sum_f_R0 M n) ⟶ L) :
     ∃ g : ℝ → ℝ, converges_uniformly (fun n x => sum_f_R0 (fun k => fn k x) n) g A.
 Proof.
-  (** The tails of [∑ fₖ(x)] are dominated by the tails of [∑ Mₖ]. *)
+  (* The tails of [∑ fₖ(x)] are dominated by the tails of [∑ Mₖ]. *)
   We claim that ∀ x : ℝ, x ∈ A → ∀ m : ℕ, ∀ k : ℕ,
     | sum_f_R0 (fun j => fn j x) (m + k)%nat - sum_f_R0 (fun j => fn j x) m |
       ≤ sum_f_R0 M (m + k)%nat - sum_f_R0 M m as (Htail).
@@ -342,11 +342,11 @@ Proof.
         | sum_f_R0 (fun j => fn j x) (m + (k + 1))%nat - sum_f_R0 (fun j => fn j x) m |
           ≤ sum_f_R0 M (m + (k + 1))%nat - sum_f_R0 M m.
   }
-  (** The partial sums of [∑ Mₖ] converge, hence are Cauchy. *)
+  (* The partial sums of [∑ Mₖ] converge, hence are Cauchy. *)
   By HM it holds that ∃ L ∈ ℝ, (fun n => sum_f_R0 M n) ⟶ L.
   Obtain such an L.
   By convergent_is_cauchy it holds that is_cauchy (fun n => sum_f_R0 M n) as (HMc).
-  (** We verify the uniform Cauchy criterion for the partial sums. *)
+  (* We verify the uniform Cauchy criterion for the partial sums. *)
   We claim that ∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n ≥ N1, ∀ m ≥ N1, ∀ x ∈ A,
     | sum_f_R0 (fun k => fn k x) n - sum_f_R0 (fun k => fn k x) m | < ε.
   {
@@ -422,7 +422,7 @@ Proof.
   It holds that (n > n1)%nat.
   It holds that INR n > INR n1.
   It holds that INR n > 0.
-  (** The bound [|x| ≤ bR < n·ε] is independent of [x]. *)
+  (* The bound [|x| ≤ bR < n·ε] is independent of [x]. *)
   It holds that bR / ε < n.
   It holds that bR = (bR / ε) * ε.
   By Rmult_lt_compat_r it holds that (bR / ε) * ε < n * ε.
@@ -469,7 +469,7 @@ Lemma geometric_series_uniform (r : ℝ) (Hr0 : 0 ≤ r) (Hr1 : r < 1) :
       converges_uniformly
         (fun n x => sum_f_R0 (fun k => x ^ k) n) g (fun x => -r ≤ x ∧ x ≤ r).
 Proof.
-  (** The dominating series [∑ rⁿ] converges. *)
+  (* The dominating series [∑ rⁿ] converges. *)
   It holds that | r | < 1.
   By geometric_series it holds that
     ∃ L : ℝ, L = 1 / (1 - r) ∧ sum_f_R0 (fun n => r ^ n) ⟶ L.
@@ -481,7 +481,7 @@ Proof.
     { Indeed, L0 ∈ ℝ. }
     We conclude that (fun n => sum_f_R0 (fun k => r ^ k) n) ⟶ L0.
   }
-  (** On [[-r, r]] we have [|xⁿ| = |x|ⁿ ≤ rⁿ]. *)
+  (* On [[-r, r]] we have [|xⁿ| = |x|ⁿ ≤ rⁿ]. *)
   We claim that ∀ n ∈ ℕ, ∀ x ∈ (fun x => -r ≤ x ∧ x ≤ r),
     | x ^ n | ≤ r ^ n.
   {
@@ -525,7 +525,7 @@ Proof.
         (∀ n : ℕ, (n ≥ N_0)%nat → ∀ x ∈ ℝ, A x → | fn n x - g x | ≤ M n)
         ∧ M ⟶ 0).
     Assume that converges_uniformly fn g A as (Hunif).
-    (** [Mₙ] is the supremum of the truncated errors [min(|fₙ(x) - g(x)|, 1)]. *)
+    (* [Mₙ] is the supremum of the truncated errors [min(|fₙ(x) - g(x)|, 1)]. *)
     Define E := fun (n : ℕ) (y : ℝ) =>
       y = 0 ∨ ∃ x : ℝ, A x ∧ y = Rmin (| fn n x - g x |) 1.
     We claim that ∀ n : ℕ, bound (E n) as (Hbd).
@@ -580,7 +580,7 @@ Proof.
       Take x ∈ ℝ. Assume that A x.
       It holds that x ∈ A.
       By H1 it holds that | fn n x - g x | < 1.
-      (** For [n ≥ N_0] the truncation has no effect. *)
+      (* For [n ≥ N_0] the truncation has no effect. *)
       By Rmin_left it holds that Rmin (| fn n x - g x |) 1 = | fn n x - g x |.
       We claim that E n (| fn n x - g x |).
       {
@@ -605,7 +605,7 @@ Proof.
       Take n ≥ N3.
       By (Hlub n) it holds that is_upper_bound (E n) (M n)
         ∧ (∀ b : ℝ, is_upper_bound (E n) b → M n ≤ b).
-      (** [ε/2] is an upper bound of [Eₙ], so [Mₙ ≤ ε/2]. *)
+      (* [ε/2] is an upper bound of [Eₙ], so [Mₙ ≤ ε/2]. *)
       We claim that is_upper_bound (E n) (ε / 2).
       {
         We need to show that ∀ y : ℝ, E n y → y ≤ ε / 2.
@@ -625,7 +625,7 @@ Proof.
       }
       It holds that ∀ b : ℝ, is_upper_bound (E n) b → M n ≤ b as (Hleast).
       By Hleast it holds that M n ≤ ε / 2.
-      (** [0 ∈ Eₙ], so [Mₙ ≥ 0]. *)
+      (* [0 ∈ Eₙ], so [Mₙ ≥ 0]. *)
       We claim that E n 0.
       {
         We need to show that 0 = 0 ∨
@@ -716,7 +716,7 @@ Proof.
   By Hunif it holds that ∃ N1 ∈ ℕ, ∀ n : ℕ, (n ≥ N1)%nat →
     ∀ x ∈ (fun x => 0 ≤ x ∧ x < 1), | x ^ n - g x | < / 2 as (HN).
   Obtain such an N1.
-  (** We test at [x = 1 - t] with [t = 1/(2(N + 1))]. *)
+  (* We test at [x = 1 - t] with [t = 1/(2(N + 1))]. *)
   By pos_INR it holds that 0 ≤ INR N1.
   It holds that INR N1 + 1 ≠ 0 as (Hne).
   Define t := / 2 * / (INR N1 + 1).
@@ -731,13 +731,13 @@ Proof.
   It holds that t ≤ / 2.
   Define x := 1 - t.
   It holds that 0 ≤ x ∧ x < 1.
-  (** By Bernoulli, [x^N ≥ 1 - N t = 1/2 + t > 1/2]. *)
+  (* By Bernoulli, [x^N ≥ 1 - N t = 1/2 + t > 1/2]. *)
   It holds that 0 ≤ t ∧ t ≤ 1.
   By bernoulli_inequality it holds that (1 - t) ^ N1 ≥ 1 - INR N1 * t.
   It holds that (1 - t) ^ N1 > / 2.
   It holds that x ^ N1 = (1 - t) ^ N1.
   It holds that x ^ N1 > / 2.
-  (** On the other hand [g(x) = 0], since [xⁿ → 0] pointwise. *)
+  (* On the other hand [g(x) = 0], since [xⁿ → 0] pointwise. *)
   By x_pow_n_pointwise it holds that
     ∀ y ∈ (fun x => 0 ≤ x ∧ x < 1), (fun n => y ^ n) ⟶ 0 as (Hpt0).
   By (uniform_implies_pointwise _ _ _ Hunif) it holds that
@@ -776,7 +776,7 @@ Proof.
     (fun n => Rmax 0 (INR n - (INR n) ^ 2 * | x - / INR n |)) ⟶ 0.
   Take x ∈ (fun x => 0 ≤ x ∧ x ≤ 1).
   It holds that 0 ≤ x ∧ x ≤ 1.
-  (** It suffices that eventually [n ≤ n² |x - 1/n|], so that [Tₙ(x) = 0]. *)
+  (* It suffices that eventually [n ≤ n² |x - 1/n|], so that [Tₙ(x) = 0]. *)
   We claim that ∀ n : ℕ, (n > 0)%nat → / INR n ≤ | x - / INR n | →
     INR n ≤ (INR n) ^ 2 * | x - / INR n | as (Hkey).
   {
@@ -822,7 +822,7 @@ Proof.
       It holds that INR n > 0.
       It holds that INR n ≠ 0 as (Hn0).
       Define Hinv := Rinv_r (INR n) Hn0.
-      (** From [n > 2/x] we get [x > 2/n], hence [x - 1/n > 1/n]. *)
+      (* From [n > 2/x] we get [x > 2/n], hence [x - 1/n > 1/n]. *)
       It holds that 2 / x < INR n.
       It holds that 2 = (2 / x) * x.
       By Rmult_lt_compat_r it holds that (2 / x) * x < INR n * x.
@@ -878,17 +878,17 @@ Proof.
   It holds that / (ε ^ 2) < INR n.
   It holds that / (ε ^ 2) > 0.
   It holds that 0 < / (ε ^ 2) * INR n.
-  (** The perturbation [1/n] satisfies [0 < 1/n < ε²]. *)
+  (* The perturbation [1/n] satisfies [0 < 1/n < ε²]. *)
   By Rinv_lt_contravar it holds that / INR n < / / (ε ^ 2).
   It holds that / / (ε ^ 2) = ε ^ 2.
   It holds that / INR n < ε ^ 2.
   It holds that INR n > 0.
   It holds that / INR n > 0.
-  (** [√(x²) = |x|]. *)
+  (* [√(x²) = |x|]. *)
   By pow2_abs it holds that | x | ^ 2 = x ^ 2.
   By sqrt_pow2 it holds that sqrt (| x | ^ 2) = | x |.
   It holds that sqrt (x ^ 2) = | x |.
-  (** Upper bound [√(x² + 1/n) ≤ √(x²) + √(1/n)]. *)
+  (* Upper bound [√(x² + 1/n) ≤ √(x²) + √(1/n)]. *)
   By sqrt_pos it holds that 0 ≤ sqrt (x ^ 2).
   By sqrt_pos it holds that 0 ≤ sqrt (/ INR n).
   By pow2_sqrt it holds that sqrt (x ^ 2) ^ 2 = x ^ 2.
@@ -901,9 +901,9 @@ Proof.
     sqrt (x ^ 2 + / INR n) ≤ sqrt ((sqrt (x ^ 2) + sqrt (/ INR n)) ^ 2).
   By sqrt_pow2 it holds that
     sqrt ((sqrt (x ^ 2) + sqrt (/ INR n)) ^ 2) = sqrt (x ^ 2) + sqrt (/ INR n).
-  (** Lower bound [√(x²) ≤ √(x² + 1/n)]. *)
+  (* Lower bound [√(x²) ≤ √(x² + 1/n)]. *)
   By sqrt_le_1_alt it holds that sqrt (x ^ 2) ≤ sqrt (x ^ 2 + / INR n).
-  (** Finally [√(1/n) < √(ε²) = ε]. *)
+  (* Finally [√(1/n) < √(ε²) = ε]. *)
   By sqrt_lt_1_alt it holds that sqrt (/ INR n) < sqrt (ε ^ 2).
   By sqrt_pow2 it holds that sqrt (ε ^ 2) = ε.
   It holds that sqrt (x ^ 2 + / INR n) - | x | < ε.
@@ -932,7 +932,7 @@ Lemma differentiability_transfer_lemma
       a ≤ x → x ≤ b → a ≤ y → y ≤ b →
       Rabs ((fn n x - fn m x) - (fn n y - fn m y)) ≤ ε * Rabs (x - y).
 Proof.
-  (** Each [fₙ] has derivative [dfnₙ] on [[a, b]]. *)
+  (* Each [fₙ] has derivative [dfnₙ] on [[a, b]]. *)
   We claim that ∀ n : ℕ, ∀ z : ℝ, a ≤ z → z ≤ b →
     derivable_pt_lim (fn n) z (dfn n z) as (Hlim).
   {
@@ -952,7 +952,7 @@ Proof.
     a ≤ x → x ≤ b → a ≤ y → y ≤ b →
     | (fn n x - fn m x) - (fn n y - fn m y) | ≤ ε * | x - y |.
   Take n ≥ N2. Take m ≥ N2.
-  (** The difference [h = fₙ - fₘ] has derivative [dfnₙ - dfnₘ]. *)
+  (* The difference [h = fₙ - fₘ] has derivative [dfnₙ - dfnₘ]. *)
   We claim that ∀ z : ℝ, a ≤ z → z ≤ b →
     derivable_pt_lim (fun t => fn n t - fn m t) z (dfn n z - dfn m z) as (Hdiff).
   {
@@ -964,7 +964,7 @@ Proof.
       we conclude that
       derivable_pt_lim (fun t => fn n t - fn m t) z (dfn n z - dfn m z).
   }
-  (** Mean value theorem on [[u, v]] for [u < v]. *)
+  (* Mean value theorem on [[u, v]] for [u < v]. *)
   We claim that ∀ u : ℝ, ∀ v : ℝ, a ≤ u → u < v → v ≤ b →
     | (fn n u - fn m u) - (fn n v - fn m v) | ≤ ε * | u - v | as (Hord).
   {
@@ -1045,7 +1045,7 @@ Theorem uniform_differentiability_theorem
       (∀ x : ℝ, a < x → x < b →
         ∃ Hd : derivable_pt g x, derive_pt g x Hd = h x).
 Proof.
-  (** Step 1: the derivatives are uniformly Cauchy on [[a, b]]. *)
+  (* Step 1: the derivatives are uniformly Cauchy on [[a, b]]. *)
   By unif_conv_is_cauchy it holds that ∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n : ℕ, ∀ m : ℕ,
     (n ≥ N1)%nat → (m ≥ N1)%nat →
     ∀ x ∈ (fun x => a ≤ x ∧ x ≤ b), | dfn n x - dfn m x | < ε as (Hdc0).
@@ -1065,12 +1065,12 @@ Proof.
     It holds that x ∈ (fun x => a ≤ x ∧ x ≤ b).
     By HN we conclude that | dfn n x - dfn m x | < ε.
   }
-  (** Step 2: the transfer lemma. *)
+  (* Step 2: the transfer lemma. *)
   By (differentiability_transfer_lemma fn dfn a b Hab Hderiv Hdcauchy)
     it holds that ∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n ≥ N1, ∀ m ≥ N1, ∀ x ∈ ℝ, ∀ y ∈ ℝ,
       a ≤ x → x ≤ b → a ≤ y → y ≤ b →
       | (fn n x - fn m x) - (fn n y - fn m y) | ≤ ε * | x - y | as (Hlip).
-  (** Step 3: [(fₙ)] is uniformly Cauchy on [[a, b]]. *)
+  (* Step 3: [(fₙ)] is uniformly Cauchy on [[a, b]]. *)
   It holds that ∃ x0 : ℝ, a ≤ x0 ∧ x0 ≤ b ∧ ∃ L : ℝ, (fun n => fn n x0) ⟶ L.
   Obtain such an x0.
   It holds that a ≤ x0 ∧ x0 ≤ b ∧ ∃ L : ℝ, (fun n => fn n x0) ⟶ L.
@@ -1132,7 +1132,7 @@ Proof.
       ∃ Hd : derivable_pt g0 x, derive_pt g0 x Hd = h x.
     Take x : ℝ.
     Assume that a < x and x < b.
-    (** Step 4: [g' = h] on [(a, b)], via [CVU_derivable] on the open ball
+    (* Step 4: [g' = h] on [(a, b)], via [CVU_derivable] on the open ball
         [(a, b)] with centre [(a + b)/2] and radius [(b - a)/2]. *)
     Define c := (a + b) / 2.
     It holds that 0 < (b - a) / 2 as (Hr).
@@ -1222,7 +1222,7 @@ Lemma series_cauchy_criterion_functions (fn : ℕ → ℝ → ℝ) (A : subset �
     (∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n ≥ N1, ∀ m ≥ N1, ∀ x ∈ A,
       Rabs (series_partial_sums fn n x - series_partial_sums fn m x) < ε).
 Proof.
-  (** By definition this is [uniform_cauchy_criterion] for the partial sums. *)
+  (* By definition this is [uniform_cauchy_criterion] for the partial sums. *)
   We need to show that
     (∃ g : ℝ → ℝ, converges_uniformly (series_partial_sums fn) g A) ⇔
     (∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n ≥ N1, ∀ m ≥ N1, ∀ x ∈ A,
@@ -1247,7 +1247,7 @@ Theorem termwise_continuity_series (fn : ℕ → ℝ → ℝ) (g : ℝ → ℝ) 
     (Hunif : series_converges_uniformly fn g A) :
     ∀ ε > 0, ∃ δ > 0, ∀ x ∈ A, | x - a | < δ → | g x - g a | < ε.
 Proof.
-  (** Each partial sum is continuous at [a] (relative to [A]). *)
+  (* Each partial sum is continuous at [a] (relative to [A]). *)
   We claim that ∀ n : ℕ, ∀ ε > 0, ∃ δ > 0, ∀ x ∈ A,
     | x - a | < δ → | series_partial_sums fn n x - series_partial_sums fn n a | < ε
     as (Hpart).
@@ -1310,7 +1310,7 @@ Proof.
       We conclude that
         | series_partial_sums fn (n + 1) x - series_partial_sums fn (n + 1) a | < ε.
   }
-  (** Now apply [uniform_limit_continuous] to the partial sums. *)
+  (* Now apply [uniform_limit_continuous] to the partial sums. *)
   We claim that ∀ n ∈ ℕ, ∀ ε > 0, ∃ δ > 0, ∀ x ∈ A,
     | x - a | < δ → | series_partial_sums fn n x - series_partial_sums fn n a | < ε
     as (Hpart').
@@ -1345,7 +1345,7 @@ Theorem termwise_differentiability_series
       (∀ x : ℝ, a < x → x < b →
         ∃ Hd : derivable_pt g x, derive_pt g x Hd = h x).
 Proof.
-  (** Each [fₙ] has derivative [dfnₙ] on [[a, b]]. *)
+  (* Each [fₙ] has derivative [dfnₙ] on [[a, b]]. *)
   We claim that ∀ n : ℕ, ∀ z : ℝ, a ≤ z → z ≤ b →
     derivable_pt_lim (fn n) z (dfn n z) as (Hlim).
   {
@@ -1356,7 +1356,7 @@ Proof.
     Obtain such a Hd.
     By derive_pt_eq_1 we conclude that derivable_pt_lim (fn n) z (dfn n z).
   }
-  (** The partial sums are differentiable, with the partial sums of the
+  (* The partial sums are differentiable, with the partial sums of the
       derivatives as derivatives. *)
   We claim that ∀ n : ℕ, ∀ z : ℝ, a ≤ z → z ≤ b →
     derivable_pt_lim (series_partial_sums fn n) z (series_partial_sums dfn n z)
@@ -1408,7 +1408,7 @@ Proof.
       Hd0 Hl) we conclude that
       derive_pt (series_partial_sums fn n) x Hd0 = series_partial_sums dfn n x.
   }
-  (** Apply [uniform_differentiability_theorem] to the partial sums. *)
+  (* Apply [uniform_differentiability_theorem] to the partial sums. *)
   It holds that
     converges_uniformly (series_partial_sums dfn) h (fun x => a ≤ x ∧ x ≤ b)
     as (Hdunif').

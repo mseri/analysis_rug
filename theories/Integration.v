@@ -228,7 +228,7 @@ Lemma integral_constant (a b c : ℝ)
     (pr : Riemann_integrable (fct_cte c) a b) :
     RiemannInt pr = c * (b - a).
 Proof.
-  (** [By (RiemannInt_P15 pr) we conclude that …] does not finish within
+  (* [By (RiemannInt_P15 pr) we conclude that …] does not finish within
       minutes on this [RiemannInt] equality, so we give the proof term
       directly. *)
   exact (RiemannInt_P15 pr).
@@ -295,7 +295,7 @@ Lemma sum_integrable (f g : ℝ → ℝ) (a b : ℝ)
     (pr2 : Riemann_integrable g a b) :
     Riemann_integrable (fun x => f x + g x) a b.
 Proof.
-  (** [RiemannInt_P10] gives [f + l·g]; take [l = 1] and transport along the
+  (* [RiemannInt_P10] gives [f + l·g]; take [l = 1] and transport along the
       pointwise equality with [Riemann_integrable_ext]. *)
   We claim that ∀ x : ℝ,
     Rmin a b ≤ x ∧ x ≤ Rmax a b → f x + 1 * g x = f x + g x as (Hext).
@@ -344,7 +344,7 @@ Proof.
     Assume that a < x ∧ x < b.
     By Hle we conclude that f x ≤ g x.
   }
-  (** The Waterproof version of this step,
+  (* The Waterproof version of this step,
       [By (RiemannInt_P19 prf prg Hab Hlt) we conclude that …], does not finish
       within minutes: the automation is very slow on goals involving
       [RiemannInt]. So we give the proof term directly. *)
@@ -361,7 +361,7 @@ Lemma integral_split (f : ℝ → ℝ) (a b c : ℝ)
     ∃ (pr2 : Riemann_integrable f c b),
       RiemannInt prf = RiemannInt pr1 + RiemannInt pr2.
 Proof.
-  (** [RiemannInt_P22]/[RiemannInt_P23] restrict the integrability, and
+  (* [RiemannInt_P22]/[RiemannInt_P23] restrict the integrability, and
       [RiemannInt_P26] (Chasles) splits the value. The last step is an
       equality of [RiemannInt] terms, on which Waterproof automation does not
       finish within minutes, so we close it with [symmetry] and the proof
@@ -395,7 +395,7 @@ Proof.
   It holds that η * (b - a + 1) = ε / 2 * (/ (b - a + 1) * (b - a + 1)).
   It holds that (& η * (b - a + 1) = ε / 2 * (/ (b - a + 1) * (b - a + 1))
     = ε / 2 * 1 = ε / 2).
-  (** We enlarge [ψ] by the constant step function [η]. *)
+  (* We enlarge [ψ] by the constant step function [η]. *)
   Define cη := StepFun_P4 a b η.
   Define sη := mkStepFun cη.
   Define p28 := StepFun_P28 1 psi sη.
@@ -417,7 +417,7 @@ Proof.
       By Rabs_triang it holds that
         | (g t - h t) + (h t - phi t) | ≤ | g t - h t | + | h t - phi t |.
       It holds that | g t - h t | = | h t - g t |.
-      (** The next two steps help Waterproof rewrite the sum inside the absolute value, so
+      (* The next two steps help Waterproof rewrite the sum inside the absolute value, so
           that the triangle inequality above applies to [| g t - phi t |]. *)
       It holds that (g t - h t) + (h t - phi t) = g t - phi t.
       It holds that | (g t - h t) + (h t - phi t) | = | g t - phi t |.
@@ -435,7 +435,7 @@ Proof.
       It holds that | 1 * RiemannInt_SF sη | = η * (b - a).
       We conclude that | RiemannInt_SF psi2 | < ε.
   }
-  (** The pair [(φ, ψ + η)] is the required witness. *)
+  (* The pair [(φ, ψ + η)] is the required witness. *)
   By (existT _ phi (exist _ psi2 Hbound) : step_approx g a b ε) we conclude that step_approx g a b ε.
 Qed.
 
@@ -460,7 +460,7 @@ Proof.
   It holds that η = ε / 2 * / (b - a + 1) as (Hηdef).
   It holds that / (b - a + 1) > 0.
   It holds that η > 0 as (Hη).
-  (** Uniform convergence gives an index [n] with [|fₙ - g| < η] on [[a, b]]. *)
+  (* Uniform convergence gives an index [n] with [|fₙ - g| < η] on [[a, b]]. *)
   Define P := fun n : ℕ => ∀ x : ℝ, a ≤ x ∧ x ≤ b → | fn n x - g x | < η.
   We claim that ∃ n : ℕ, P n as (Hex).
   {
@@ -473,11 +473,11 @@ Proof.
     It holds that (n ≥ N1)%nat.
     By HN we conclude that | fn n x - g x | < η.
   }
-  (** Since we are constructing data, we pick such an index explicitly. *)
+  (* Since we are constructing data, we pick such an index explicitly. *)
   Define Pdec := fun n : ℕ => excluded_middle_informative (P n).
   Define Nsig := constructive_indefinite_ground_description_nat P Pdec Hex.
   Define Nε := proj1_sig Nsig.
-  (** Step functions approximating [f_N] within [ε/2]. *)
+  (* Step functions approximating [f_N] within [ε/2]. *)
   It holds that ε / 2 > 0 as (Hhalf).
   Define e2 := mkposreal (ε / 2) Hhalf.
   Define approx := Hint Nε e2.
@@ -522,7 +522,7 @@ Theorem uniform_limit_integral (fn : ℕ → ℝ → ℝ) (g : ℝ → ℝ) (a b
     (HIg : ∀ pr : Riemann_integrable g a b, Ig = RiemannInt pr) :
     Iseq ⟶ Ig.
 Proof.
-  (** The limit [g] is integrable. *)
+  (* The limit [g] is integrable. *)
   Define prg := uniform_limit_integrable fn g a b Hab Hunif Hint.
   We need to show that ∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n ≥ N1, | Iseq n - Ig | < ε.
   Take ε > 0.
@@ -550,13 +550,13 @@ Proof.
     By HN it holds that | fn n x - g x | < η.
     It holds that fn n x + m1 * g x = fn n x - g x.
     It holds that 0 ≤ | fn n x + m1 * g x |.
-    (** The next two steps help Waterproof rewrite inside the absolute value
+    (* The next two steps help Waterproof rewrite inside the absolute value
         and bound [| fn n x + m1 * g x |] by [η]. *)
     It holds that | fn n x + m1 * g x | = | fn n x - g x |.
     It holds that | fn n x + m1 * g x | ≤ η.
     We conclude that 0 <= | fn n x + m1 * g x | <= η.
   }
-  (** We estimate [|∫ fₙ - ∫ g| ≤ ∫ |fₙ - g| ≤ η (b - a)]. *)
+  (* We estimate [|∫ fₙ - ∫ g| ≤ ∫ |fₙ - g| ≤ η (b - a)]. *)
   Define prn := Hint n.
   Define prd := RiemannInt_P10 m1 prn prg.
   Define pra := RiemannInt_P16 prd.

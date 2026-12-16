@@ -10,6 +10,6 @@
   rocq-waterproof.plugin
   rocq-runtime.plugins.ltac
   rocq-runtime.plugins.ltac2)
- (rocqdoc_flags :standard --utf8))
+ (rocqdoc_flags :standard --utf8 --parse-comments))
 
 (include_subdirs qualified)

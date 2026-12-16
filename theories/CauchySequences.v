@@ -100,11 +100,11 @@ Proof.
     By HC we conclude that a is _Cauchy_.
   }
   
-  (** This EUn(a) is the Rocq Stdlib way of denoting the set
+  (* This EUn(a) is the Rocq Stdlib way of denoting the set
       of all elements of the sequence a. *)
   We claim that ∃ UB : ℝ, is_upper_bound (EUn a) UB.
   {
-    (** From the StdLib
+    (* From the StdLib
         [cauchy_maj: ∀ Un, Cauchy_crit(Un) ⇨ has_ub(Un)]
         
         Which means that every Cauchy sequence has an upper bound.
@@ -131,7 +131,7 @@ Proof.
   We claim that ∃ LB : ℝ, is_upper_bound (EUn (opp_seq a)) LB.
   { 
     By cauchy_min it holds that has_lb a.
-    (** By definition of [has_lb a]: -a has an upper bound *)
+    (* By definition of [has_lb a]: -a has an upper bound *)
     It holds that ∃ l, l is an _upper bound_ for EUn (opp_seq a).
     Obtain such an l. Choose (l). 
     We conclude that l is an _upper bound_ for EUn (opp_seq a).
@@ -281,7 +281,7 @@ Proof.
   It holds that (K ≤ N2)%nat.
   It holds that (K ≤ Nat.max K N1)%nat.
   It holds that (N1 ≤ N2)%nat as (HleN1N2).
-  (** These extra two lines help to speed up the proof substantially *)
+  (* These extra two lines help to speed up the proof substantially *)
   By HleN1N2 it holds that (N1 ≤ Nat.max K N1)%nat.
   By index_seq_grows_0 it holds that (phi N2 ≥ N2)%nat.
   It holds that (phi N2 ≥ N1)%nat.

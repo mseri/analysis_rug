@@ -57,7 +57,7 @@ Proof.
     We conclude that x ≤ M.
   }
 
-  (** To show that a set is nonempty, it is often easier
+  (* To show that a set is nonempty, it is often easier
       to provide an element of the set. *)
   We claim that a 0%nat ∈ A as (Hnotempty).
   {
@@ -88,7 +88,7 @@ Proof.
   
   Obtain such an N1.
   It holds that y = a N1.
-  (** Instead of [Choose N1 := N1], we can keep things more
+  (* Instead of [Choose N1 := N1], we can keep things more
       concise and just choose N1 directly with [Choose N1]. *)
   Choose (N1). { Indeed, N1 ∈ ℕ. }
   We need to show that ∀ n ≥ N1, | a n - L | < ε.
@@ -131,7 +131,7 @@ Proof.
   We need to show that ∀ k ≥ Nm, | a (phi k) - L | < ε.
   
   Take k ≥ Nm.
-  (** [index_seq_grows_0: ∀ n, is_index_seq(n) ⇨ ∀ k, (n(k) ≥ k)%nat] *)
+  (* [index_seq_grows_0: ∀ n, is_index_seq(n) ⇨ ∀ k, (n(k) ≥ k)%nat] *)
   By index_seq_grows_0 it holds that
     (phi k ≥ k)%nat.
   It holds that (phi k ≥ Nm)%nat.
@@ -150,7 +150,7 @@ Theorem bolzano_weierstrass (a : ℕ → ℝ) (Hub : has_ub a) (Hlb : has_lb a) 
     ∃ phi : ℕ → ℕ, ∃ l : ℝ,
       is_index_seq phi ∧ (fun k => a (phi k)) ⟶ l.
 Proof.
-  (** Formalizing the proof of this one completely in Waterproof
+  (* Formalizing the proof of this one completely in Waterproof
       is quite tricky, I am simply relying on the one already
       in Waterproof and calling it a day for the time being. *)
   By Bolzano_Weierstrass we conclude that

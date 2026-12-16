@@ -1,13 +1,22 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link href="coqdoc.css" rel="stylesheet" type="text/css" />
-<title>RUG.Analysis.Lib.StdlibReals</title>
-</head>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 
-<body>
+<title>RUG.Analysis.Lib.StdlibReals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link href="rocq.css" rel="stylesheet" type="text/css"><script src="rocq-types.js" defer=""></script><script src="rocq.js" defer=""></script></head>
+
+<body class="rocq-library"><header id="topbar">
+  <a class="tb-course" href="../../index.html">Analysis</a>
+  <span class="tb-sep">›</span>
+  <a class="tb-section" href="toc.html">Formalization</a>
+  <span class="tb-sep tb-page-sep">›</span>
+  <span id="tb-page">Lib.StdlibReals</span>
+  <nav class="tb-links">
+    <a href="toc.html">Contents</a>
+    <a href="index.html">Index</a>
+  </nav>
+</header>
+
 
 <div id="page">
 
@@ -16,45 +25,38 @@
 
 <div id="main">
 
-<h1 class="libtitle">Library RUG.Analysis.Lib.StdlibReals</h1>
+<h1 class="libtitle">RUG.Analysis.Lib.StdlibReals</h1>
 
-<div class="code">
-</div>
+
 
 <div class="doc">
-<a id="lab160"></a><h1 class="section">RUG.Analysis.Lib.StdlibReals — the Stdlib real-number library without <span class="inlinecode"><span class="id" title="var">Rtopology</span></span>.</h1>
+<a id="lab160"></a><h1 class="section">RUG.Analysis.Lib.StdlibReals — the Stdlib real-number library without <span class="inlinecode"><span class="id" data-kind="var">Rtopology</span></span>.</h1>
 
 
 <div class="paragraph"> </div>
 
-  This module exports everything that <span class="inlinecode"><span class="id" title="keyword">From</span></span> <span class="inlinecode"><span class="id" title="var">Stdlib</span></span> <span class="inlinecode"><span class="id" title="keyword">Require</span></span> <span class="inlinecode"><span class="id" title="keyword">Import</span></span> <span class="inlinecode"><span class="id" title="var">Reals.Reals</span></span>
-  provides, except the contents of <span class="inlinecode"><span class="id" title="var">Stdlib.Reals.Rtopology</span></span> (and of
-  <span class="inlinecode"><span class="id" title="var">Ranalysis_reg</span></span>, which only re-exports it and defines the <span class="inlinecode"><span class="id" title="var">reg</span></span> tactic).
+  This module exports everything that <span class="inlinecode"><span class="id" data-kind="keyword">From</span></span> <span class="inlinecode"><span class="id" data-kind="var">Stdlib</span></span> <span class="inlinecode"><span class="id" data-kind="keyword">Require</span></span> <span class="inlinecode"><span class="id" data-kind="keyword">Import</span></span> <span class="inlinecode"><span class="id" data-kind="var">Reals.Reals</span></span>
+  provides, except the contents of <span class="inlinecode"><span class="id" data-kind="var">Stdlib.Reals.Rtopology</span></span> (and of
+  <span class="inlinecode"><span class="id" data-kind="var">Ranalysis_reg</span></span>, which only re-exports it and defines the <span class="inlinecode"><span class="id" data-kind="var">reg</span></span> tactic).
 
 <div class="paragraph"> </div>
 
-  This module exists as a "hack" to avoid an issue preventing us to use <span class="inlinecode"><span class="id" title="var">f</span></span>:
-  <span class="inlinecode"><span class="id" title="var">Rtopology</span></span> defines a record <span class="inlinecode"><span class="id" title="var">family</span></span> with a field named <span class="inlinecode"><span class="id" title="var">f</span></span>. When it is
-  imported, a bare <span class="inlinecode"><span class="id" title="var">f</span></span> in a Waterproof sentence (e.g. <span class="inlinecode"><span class="id" title="var">We</span></span> <span class="inlinecode"><span class="id" title="var">claim</span></span> <span class="inlinecode"><span class="id" title="var">that</span></span> <span class="inlinecode">…</span> <span class="inlinecode"><span class="id" title="var">f</span></span> <span class="inlinecode"><span class="id" title="var">x</span></span> <span class="inlinecode">…</span>)
-  resolves to that instead of a local function <span class="inlinecode"><span class="id" title="var">f</span></span>, so lemmas could not
-  use <span class="inlinecode"><span class="id" title="var">f</span></span> as the name of a function. <span class="inlinecode"><span class="id" title="var">Rtopology</span></span> is still loaded, and its
-  results remain available by qualified name, e.g. <span class="inlinecode"><span class="id" title="var">Rtopology.compact</span></span>. 
+  This module exists as a "hack" to avoid an issue preventing us to use <span class="inlinecode"><span class="id" data-kind="var">f</span></span>:
+  <span class="inlinecode"><span class="id" data-kind="var">Rtopology</span></span> defines a record <span class="inlinecode"><span class="id" data-kind="var">family</span></span> with a field named <span class="inlinecode"><span class="id" data-kind="var">f</span></span>. When it is
+  imported, a bare <span class="inlinecode"><span class="id" data-kind="var">f</span></span> in a Waterproof sentence (e.g. <span class="inlinecode"><span class="id" data-kind="var">We</span></span> <span class="inlinecode"><span class="id" data-kind="var">claim</span></span> <span class="inlinecode"><span class="id" data-kind="var">that</span></span> <span class="inlinecode">…</span> <span class="inlinecode"><span class="id" data-kind="var">f</span></span> <span class="inlinecode"><span class="id" data-kind="var">x</span></span> <span class="inlinecode">…</span>)
+  resolves to that instead of a local function <span class="inlinecode"><span class="id" data-kind="var">f</span></span>, so lemmas could not
+  use <span class="inlinecode"><span class="id" data-kind="var">f</span></span> as the name of a function. <span class="inlinecode"><span class="id" data-kind="var">Rtopology</span></span> is still loaded, and its
+  results remain available by qualified name, e.g. <span class="inlinecode"><span class="id" data-kind="var">Rtopology.compact</span></span>. 
 </div>
-<div class="code">
-
-<br/>
-<span class="id" title="keyword">From</span> <span class="id" title="var">Stdlib</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Export</span> <span class="id" title="library">Rbase</span> <span class="id" title="library">Rfunctions</span> <span class="id" title="library">Zfloor</span> <span class="id" title="library">SeqSeries</span> <span class="id" title="library">Rtrigo</span>.<br/>
-<span class="id" title="keyword">From</span> <span class="id" title="var">Stdlib</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Export</span> <span class="id" title="library">Ranalysis1</span> <span class="id" title="library">Ranalysis2</span> <span class="id" title="library">Ranalysis3</span> <span class="id" title="library">MVT</span> <span class="id" title="library">PSeries_reg</span><br/>
-&nbsp;&nbsp;<span class="id" title="library">Exp_prop</span> <span class="id" title="library">Rtrigo_reg</span> <span class="id" title="library">Rsqrt_def</span> <span class="id" title="library">R_sqrt</span> <span class="id" title="library">Rtrigo_calc</span> <span class="id" title="library">Rgeom</span> <span class="id" title="library">Sqrt_reg</span> <span class="id" title="library">Ranalysis4</span><br/>
-&nbsp;&nbsp;<span class="id" title="library">Rpower</span> <span class="id" title="library">Integration</span>.<br/>
-</div>
+<div class="code"><span class="id" data-kind="keyword">From</span> <span class="id" data-kind="var">Stdlib</span> <span class="id" data-kind="keyword">Require</span> <span class="id" data-kind="keyword">Export</span> <span class="id" data-kind="library">Rbase</span> <span class="id" data-kind="library">Rfunctions</span> <span class="id" data-kind="library">Zfloor</span> <span class="id" data-kind="library">SeqSeries</span> <span class="id" data-kind="library">Rtrigo</span>.<br>
+<span class="id" data-kind="keyword">From</span> <span class="id" data-kind="var">Stdlib</span> <span class="id" data-kind="keyword">Require</span> <span class="id" data-kind="keyword">Export</span> <span class="id" data-kind="library">Ranalysis1</span> <span class="id" data-kind="library">Ranalysis2</span> <span class="id" data-kind="library">Ranalysis3</span> <span class="id" data-kind="library">MVT</span> <span class="id" data-kind="library">PSeries_reg</span><br>
+&nbsp;&nbsp;<span class="id" data-kind="library">Exp_prop</span> <span class="id" data-kind="library">Rtrigo_reg</span> <span class="id" data-kind="library">Rsqrt_def</span> <span class="id" data-kind="library">R_sqrt</span> <span class="id" data-kind="library">Rtrigo_calc</span> <span class="id" data-kind="library">Rgeom</span> <span class="id" data-kind="library">Sqrt_reg</span> <span class="id" data-kind="library">Ranalysis4</span><br>
+&nbsp;&nbsp;<span class="id" data-kind="library">Rpower</span> <span class="id" data-kind="library">Integration</span>.</div>
 </div>
 
-<div id="footer">
-<hr/><a href="index.html">Index</a><hr/>This page has been generated by <a href="http://rocq-prover.org/">coqdoc</a>
-</div>
+<div id="footer"><a href="index.html">Index</a> · <a href="toc.html">Contents</a> · Generated by <a href="https://rocq-prover.org/">rocqdoc</a></div>
 
 </div>
 
-</body>
-</html>
+
+</body></html>

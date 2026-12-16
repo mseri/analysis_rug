@@ -66,7 +66,7 @@ Proof.
   By pos_INR it holds that INR n1 ≥ 0.
   It holds that 3 * (INR n + 1) + 1 > 0.
   It holds that 3 * (INR n1 + 1) > 0.
-  (** The error simplifies to [5 / (3(n+1)+1)], which is positive. *)
+  (* The error simplifies to [5 / (3(n+1)+1)], which is positive. *)
   It holds that
     (6 * (INR n + 1) + 7) / (3 * (INR n + 1) + 1) - 2
     = 5 / (3 * (INR n + 1) + 1).
@@ -113,7 +113,7 @@ Qed.
 Lemma standard_limit_1_over_n :
     (fun n : ℕ => 1 / (INR n + 1)) ⟶ 0.
 Proof.
-  (** This is exactly the harmonic sequence, already proved in
+  (* This is exactly the harmonic sequence, already proved in
       [Analysis.Sequences]. *)
   By harmonic_to_0 we conclude that (fun n : ℕ => 1 / (INR n + 1)) ⟶ 0.
 Qed.
@@ -131,7 +131,7 @@ Qed.
 Lemma standard_limit_1_over_n_squared :
     (fun n : ℕ => 1 / (INR n + 1)^2) ⟶ 0.
 Proof.
-  (** Squeeze [0 ≤ 1/(n+1)^2 ≤ 1/(n+1)] between the constant [0]
+  (* Squeeze [0 ≤ 1/(n+1)^2 ≤ 1/(n+1)] between the constant [0]
     sequence and the harmonic sequence, both of which converge to [0]. *)
   We claim that (fun _ : ℕ => 0) ⟶ 0 as (Hlow).
   {
@@ -146,7 +146,7 @@ Proof.
     Take n ∈ ℕ.
     It holds that INR n + 1 > 0.
     It holds that (INR n + 1)^2 > 0.
-    (** The next step helps Waterproof deal with the division; the automation cannot reason
+    (* The next step helps Waterproof deal with the division; the automation cannot reason
         about inverses on its own. *)
     By Rdiv_lt_0_compat it holds that 0 < 1 / (INR n + 1)^2.
     We conclude that 0 ≤ 1 / (INR n + 1)^2.
@@ -189,7 +189,7 @@ Proof.
   It holds that | c | < 1.
   We need to show that ∀ ε > 0, ∃ N1 ∈ ℕ, ∀ n ≥ N1, | c^n - 0 | < ε.
   Take ε > 0.
-  (** [pow_lt_1_zero] from the standard library gives exactly the
+  (* [pow_lt_1_zero] from the standard library gives exactly the
       threshold we need for a base of absolute value less than 1. *)
   By pow_lt_1_zero it holds that
     ∃ Nm : ℕ, ∀ n : ℕ, (n ≥ Nm)%nat ⇨ | c^n | < ε as (HN).
@@ -258,14 +258,14 @@ Proof.
     contradiction. *)
 Lemma pm_1_diverges : ¬ (∃ L ∈ ℝ, (fun n => (-1) ^ n) ⟶ L).
 Proof.
-  (** Due to ¬ we are already in a contradiction-like setting *)
+  (* Due to ¬ we are already in a contradiction-like setting *)
   Assume that ∃ L ∈ ℝ, (fun n ↦ (-1)^n) ⟶ L as (H).
   Obtain such an L.
   It holds that (1 > 0).
   By H it holds that ∃ N1 ∈ ℕ, ∀ n ≥ N1, | (-1)^n - L | < 1 as (HN).
   Obtain such an N1.
 
-  (** Even case: [n = 2*N1] *)
+  (* Even case: [n = 2*N1] *)
   It holds that (2 * N1)%nat ≥ N1.
   By HN it holds that (| (-1)^(2 * N1) - L | < 1).
   By pow_1_even it holds that ((-1)^(2 * N1) = 1).
@@ -275,10 +275,10 @@ Proof.
   - It holds that (1 - L < 1).
   - It holds that (-1 < 1 - L).
 
-  (** Odd case: [n = 2*N1+1] *)
+  (* Odd case: [n = 2*N1+1] *)
   It holds that (S (2 * N1)%nat ≥ N1).
   By HN it holds that (| (-1)^(S(2 * N1)%nat) - L | < 1).
-  (** Without the following line it gets very slow *)
+  (* Without the following line it gets very slow *)
   By pow_1_odd it holds that ((-1)^(S (2 * N1)%nat) = - 1).
   It holds that (| -1 - L | < 1).
 
@@ -286,7 +286,7 @@ Proof.
   - It holds that (-1 - L < 1).
   - It holds that (-1 < -1 - L).
 
-  (** Contradiction: [1 - L < 1  ⇨  L > 0] and [-1 < -1 - L  ⇨  L < 0] *)
+  (* Contradiction: [1 - L < 1  ⇨  L > 0] and [-1 < -1 - L  ⇨  L < 0] *)
   Since (1 - L < 1) ∧ (-1 < -1 - L) it holds that
     (0 < L ∧ L < 0).
   Contradiction.

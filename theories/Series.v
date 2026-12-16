@@ -118,7 +118,7 @@ Lemma sprod_comm (a : ℕ → ℝ) (c : ℝ) :
   ∀ n ∈ ℕ, partial_sums (sprod a c) n = sprod (partial_sums a) c n.
 Proof.
       Take n ∈ ℕ.
-      (** This looks a bit unreadable because I am relying on Rocq Stdlib:
+      (* This looks a bit unreadable because I am relying on Rocq Stdlib:
 
           - [sum_f_R0 f n] := ∑_{i=0}^{n} f i
           - [scal_sum f n] says that [c * sum_f_R0 f n = sum_f_R0 (fun i : nat => c * f i) n]
@@ -127,7 +127,7 @@ Proof.
       By scal_sum it holds that
         c * sum_f_R0 a n = sum_f_R0 (fun i : nat => a i * c) n.
       It holds that ∀ i ∈ ℕ, c * a i = a i * c.
-      (** Here [sum_eq] says that if [∀ i, (i ≤ N)%nat ⇨ An(i) = Bn(i)]
+      (* Here [sum_eq] says that if [∀ i, (i ≤ N)%nat ⇨ An(i) = Bn(i)]
           then [partial_sums An N = partial_sums Bn N]*)
       By sum_eq it holds that
         sum_f_R0 (fun i : nat => c * a i) n = sum_f_R0 (fun i : nat => a i * c) n.
@@ -149,7 +149,7 @@ Proof.
   Assume that (partial_sums a) ⟶ A as (Ha).
   Assume that (partial_sums b) ⟶ B.
 
-  (** This is needed because our theorem includes both
+  (* This is needed because our theorem includes both
       the scalar multiplication and the sum of series.
       In general it would be more convenient to state
       and prove them separately. *)
@@ -163,7 +163,7 @@ Proof.
         | c * (partial_sums a) n - c * A | < ε.
       Take ε > 0.
 
-      (** Case c = 0 is trivial, though it takes some care to handle the formalities. *)
+      (* Case c = 0 is trivial, though it takes some care to handle the formalities. *)
       Either c = 0 or c ≠ 0.
       - Case c = 0.
         Choose N1 := 0%nat. { Indeed, N1 ∈ ℕ. }
@@ -177,7 +177,7 @@ Proof.
         We conclude that |c * partial_sums a n - c * A| < ε.
 
       - Case c ≠ 0.
-        (** Use convergence of [partial_sums a] with [ε/|c|] *)
+        (* Use convergence of [partial_sums a] with [ε/|c|] *)
         It holds that |c| > 0.
         It holds that  / |c| > 0.
         It holds that ε / |c| > 0.
@@ -348,7 +348,7 @@ Proof.
   Obtain such a l.
   It holds that partial_sums b ⟶ l.
 
-  (** Both partial-sum sequences are nondecreasing (nonnegative terms).
+  (* Both partial-sum sequences are nondecreasing (nonnegative terms).
 
       Here we use Rocq Stdlib jargon to avoid reinventing the wheel,
       [Un_growing Un] means that for all n, [Un n <= Un (S n)]
@@ -366,14 +366,14 @@ Proof.
 
   By partial_sums_pos_incr it holds that Un_growing (partial_sums b).
 
-  (** The partial sums of b are bounded above by their limit l. *)
+  (* The partial sums of b are bounded above by their limit l. *)
   By convergence_equivalence it holds that
     (partial_sums b ⟶ l ⇔ Un_cv (partial_sums b) l) as (Hb_iff).
   By Hb_iff it holds that Un_cv (partial_sums b) l.
   By growing_ineq it holds that
     ∀ n : ℕ, partial_sums b n ≤ l as (Hb_le).
 
-  (** Hence the partial sums of a are bounded above by l as well. *)
+  (* Hence the partial sums of a are bounded above by l as well. *)
   We claim that ∀ n : ℕ, partial_sums a n ≤ l as (Ha_le).
   {
     Take n : ℕ.
@@ -383,7 +383,7 @@ Proof.
     By Hb_le it holds that partial_sums b n ≤ l.
     We conclude that partial_sums a n ≤ l.
   }
-  (** [l] is an upper bound for the range of [partial_sums a]. *)
+  (* [l] is an upper bound for the range of [partial_sums a]. *)
   We claim that bound (EUn (partial_sums a)).
   {
     We need to show that ∃ m : ℝ, ∀ x : ℝ, EUn (partial_sums a) x ⇒ x ≤ m.
@@ -424,20 +424,20 @@ Lemma absolute_convergence_implies_convergence (a : ℕ → ℝ)
     (labs : ℝ) (Habs : partial_sums (fun n ↦ |a n|) ⟶ labs) :
     ∃ l ∈ ℝ, partial_sums a ⟶ l.
 Proof.
-  (** The series of absolute values satisfies the Cauchy criterion for series. *)
+  (* The series of absolute values satisfies the Cauchy criterion for series. *)
   By convergence_equivalence it holds that
     partial_sums (fun n ↦ |a n|) ⟶ labs ⇔ Un_cv (partial_sums (fun n ↦ |a n|)) labs
   as (Habs_iff).
 
   By Habs_iff it holds that Un_cv (partial_sums (fun n ↦ |a n|)) labs as (Habs_cv).
   We claim that Cauchy_crit_series (fun n ↦ |a n|).
-  (** One can prove this in Rocq by doing
+  (* One can prove this in Rocq by doing
       [apply cv_cauchy_1. exists labs. exact Habs_cv.]
   *)
   {
     We need to show that
       Cauchy_crit_series(｛ n: ℕ | |a(n)| ｝).
-    (** You can define intermediate variables to make the proofs more legible. *)
+    (* You can define intermediate variables to make the proofs more legible. *)
     Define An := (fun n ↦ |a n|).
     By Habs_cv it holds that
       Un_cv (partial_sums An) labs.
@@ -493,7 +493,7 @@ Proof.
   (* [alternated_series] provides the limit of the partial sums of [tg_alt b]. *)
   We claim that ∃ l : ℝ, Un_cv (partial_sums (fun n ↦ ((-1) ^ n) * b n)) l.
   {
-    (** [alternated_series] returns a [sig] (a [Type]), not an [∃] (a [Prop]).
+    (* [alternated_series] returns a [sig] (a [Type]), not an [∃] (a [Prop]).
         Waterproof's [Obtain] only unpacks [∃], so the witness is extracted
         with [destruct]. [tg_alt b] is convertible with our summand. *)
     destruct (alternated_series b Hdec Hcv0) as [l Hl].
@@ -585,8 +585,6 @@ Proof.
     We use induction on n.
     + We first show the base case
         partial_sums (fun k ↦ b k - b (k + 1)%nat) 0 = b 0%nat - b (0 + 1)%nat.
-      (* It holds that partial_sums (fun k ↦ b k - b (k + 1)%nat) 0 = b 0%nat - b (0 + 1)%nat.
-      It holds that (b 0%nat - b (0 + 1)%nat) = b 0%nat - b (0 + 1)%nat. *)
       We conclude that partial_sums (fun k ↦ b k - b (k + 1)%nat) 0 = b(0%nat) - b((0 + 1)%nat).
 
     + We now show the induction step.
@@ -693,7 +691,7 @@ Qed.
 Lemma sum_one_over_k_sq_converges :
     ∃ L : ℝ, partial_sums (fun k => 1 / (INR k + 1) ^ 2) ⟶ L.
 Proof.
-  (** The telescoping bound [Sₙ ≤ 2 - 1/(n+1)], by induction on [n]. *)
+  (* The telescoping bound [Sₙ ≤ 2 - 1/(n+1)], by induction on [n]. *)
   We claim that ∀ n ∈ ℕ,
     partial_sums (fun k => 1 / (INR k + 1) ^ 2) n ≤ 2 - 1 / (INR n + 1) as (Hbnd).
   {
@@ -703,7 +701,7 @@ Proof.
         partial_sums (fun k => 1 / (INR k + 1) ^ 2) 0 ≤ 2 - 1 / (INR 0 + 1).
       It holds that INR 0%nat = 0.
 
-      (** The proof completes also without explicitly computing LHS and RHS,
+      (* The proof completes also without explicitly computing LHS and RHS,
           but it takes substantially longer. *)
       It holds that (&
         partial_sums (fun k => 1 / (INR k + 1) ^ 2) 0
@@ -725,7 +723,7 @@ Proof.
       We need to show that
         partial_sums ｛ k : ℕ | 1 / (k + 1) ^ 2 ｝ (n + 1)
           ≤ 2 - 1 / ((n + 1)%nat + 1).
-      (** Rocq's [n + 1] does not reduce to [S n], so we relate them
+      (* Rocq's [n + 1] does not reduce to [S n], so we relate them
           explicitly. *)
       It holds that (n + 1)%nat = S n as (Hsucc).
       By Hsucc it holds that
@@ -770,7 +768,7 @@ Proof.
   By partial_sums_pos_incr it holds that
     Un_growing (partial_sums (fun k => 1 / (INR k + 1) ^ 2)).
 
-  (** [2] is an upper bound for the range of the partial sums. *)
+  (* [2] is an upper bound for the range of the partial sums. *)
   We claim that
     bound (EUn (partial_sums (fun k => 1 / (INR k + 1) ^ 2))).
   {
@@ -934,7 +932,7 @@ Proof.
         ≥ (p + 1) * (1 / ((n + p)%nat + 1 + 1)).
   }
 
-  (** If the series converged its partial sums would be Cauchy, contradicting
+  (* If the series converged its partial sums would be Cauchy, contradicting
      the fact that the block from [N] to [2N+1] has length ≥ 1/2. *)
   Assume that ∃ L : ℝ, partial_sums (fun k => 1 / (INR k + 1)) ⟶ L.
   Obtain such an L.
@@ -996,7 +994,7 @@ Proof.
       partial_sums (fun k => 1 / Rpower (INR k + 1) p) (Nat.add n 0)
         - partial_sums (fun k => 1 / Rpower (INR k + 1) p) n
       ≤ INR 0 * (1 / Rpower (INR n + 1 + 1) p).
-    (** The next step helps Waterproof replace the index [n + 0] by [n] inside the partial
+    (* The next step helps Waterproof replace the index [n + 0] by [n] inside the partial
         sum. *)
     By (Nat.add_0_r n) it holds that
       partial_sums (fun k => 1 / Rpower (INR k + 1) p) (Nat.add n 0)
@@ -1080,7 +1078,7 @@ Proof.
     as (Hcv).
   Obtain L according to (Hcv).
   It holds that partial_sums (fun k => 1 / Rpower (INR k + 1) p) ⟶ L as (HL).
-  (** Comparison with the harmonic series: [1/(k+1) ≤ 1/(k+1)ᵖ]. *)
+  (* Comparison with the harmonic series: [1/(k+1) ≤ 1/(k+1)ᵖ]. *)
   We claim that ∀ n ∈ ℕ, 0 ≤ 1 / (INR n + 1) as (Hpos).
   {
     Take n ∈ ℕ.

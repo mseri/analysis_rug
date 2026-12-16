@@ -137,7 +137,7 @@ Definition constant_seq (c : ℝ) := fun (n : ℕ) => c.
 (** A constant sequence [aₙ = c] converges to [c]. *)
 Lemma constant_seq_converges (c : ℝ) : (fun _ : ℕ => c) ⟶ c.
 Proof.
-  (** This is in Waterproof already, so we could just do
+  (* This is in Waterproof already, so we could just do
      [By lim_const_seq we conclude that (fun _ : ℕ => c) ⟶ c.]*)
   Define s := constant_seq c.
   We need to show
@@ -160,7 +160,7 @@ Definition harmonic := fun (n : ℕ) => 1 / (n + 1).
 (** The sequence [1/(n+1)] converges to [0]. *)
 Lemma harmonic_to_0 : (fun n : ℕ => Rdiv 1 (INR n + 1)) ⟶ 0.
 Proof.
-  (** This is in Waterproof already, we could prove it with
+  (* This is in Waterproof already, we could prove it with
       [By lim_d_0 we conclude that (fun n : ℕ => Rdiv 1 (INR n + 1)) ⟶ 0.]
       The proof below is an adaptation of the proof in Waterproof. *)
   We need to show
@@ -268,7 +268,7 @@ Proof.
   By Ha' it holds that | a n - m | < ε / 2.
   By Hb' it holds that | b n - l | < ε / 2.
 
-  (** Sometimes it is helpful to hint at the necessary algebraic steps
+  (* Sometimes it is helpful to hint at the necessary algebraic steps
       one by one *)
   It holds that | c n - (m + l) | = | (a n + b n) - (m + l) |.
   It holds that (a n + b n) - (m + l) = (a n - m) + (b n - l).
@@ -289,7 +289,7 @@ Lemma algebraic_limit_theorem_product (a b : ℕ → ℝ) (m l : ℝ) :
 Proof.
   Assume that a ⟶ m.
 
-  (** Importing the appropriate definitions, we could also write
+  (* Importing the appropriate definitions, we could also write
       [a is bounded] instead of [bounded_sequence a] *)
   By convergent_sequence_is_bounded it holds that
     bounded_sequence a.
@@ -307,7 +307,7 @@ Proof.
     ∃ N1 ∈ ℕ, ∀ n ≥ N1,
       | a n * b n - m * l| < ε.
 
-  (** Some algebraic operation need to be aided a bit,
+  (* Some algebraic operation need to be aided a bit,
       for instance, here we need first to show that
       division by [2 * Ma] and [2 * | l |] is positive. *)
   It holds that / (2 * Ma) > 0.
@@ -466,7 +466,7 @@ Lemma order_limit_theorem (a : ℕ → ℝ) (L M : ℝ) :
 Proof.
   Assume that a ⟶ L.
   Assume that ∀ n ∈ ℕ, a n ≤ M.
-  (** [upp_bd_seq_is_upp_bd_lim: ∀ a, ∀ L, ∀ M, (∀ n ∈ ℕ, a(n) ≤ M) ⇨ a ⟶ L ⇨ L ≤ M]
+  (* [upp_bd_seq_is_upp_bd_lim: ∀ a, ∀ L, ∀ M, (∀ n ∈ ℕ, a(n) ≤ M) ⇨ a ⟶ L ⇨ L ≤ M]
       by using [upp_bd_seq_is_upp_bd_lim a L M] we help the system
       to find the appropriate arguments for the lemma. This helps
       speeding up the proof check substantially. *)
@@ -554,7 +554,7 @@ Proof.
   Assume that c ⟶ L.
   Assume that ∀ n ∈ ℕ, a n ≤ b n.
   Assume that ∀ n ∈ ℕ, b n ≤ c n.
-  (** This is in Waterproof already so we are going to take the
+  (* This is in Waterproof already so we are going to take the
       convenient route, but it could be a good and fun exercise to
       try and formalize it yourselves! *)
   By squeeze_theorem we conclude that b ⟶ L.
@@ -610,7 +610,7 @@ Proof.
   It holds that b n ≠ 0.
   It holds that | b n | * | l | > 0.
 
-  (** We eliminate the inverses by cross-multiplication: after multiplying by
+  (* We eliminate the inverses by cross-multiplication: after multiplying by
       the positive quantity [|bₙ|·|l|], the goal does no longer contain
       reciprocals. We use [Rinv_l] to get the necessary simplifications
       in the context. *)

@@ -164,7 +164,7 @@ Proof.
       We claim that ∀ i : ℕ, (i ≤ m)%nat → df 0%nat (pts i) = 0.
       { Take i : ℕ. Assume that (i ≤ m)%nat. It holds that (i ≤ n)%nat as (Hi).
         By (Hzero i Hi) we conclude that df 0%nat (pts i) = 0. }
-      (** The next two steps help Waterproof use [m = n]: first rewrite, then compare. *)
+      (* The next two steps help Waterproof use [m = n]: first rewrite, then compare. *)
       By Emn it holds that pts m = pts n.
       It holds that pts m ≤ pts n.
       We claim that (1 ≤ 0)%nat → pts 0%nat < pts 0%nat ∧ pts m < pts n.
@@ -193,7 +193,7 @@ Proof.
       It holds that ∀ i : ℕ, (i ≤ S m)%nat → df j (q i) = 0 as (Hq2).
       It holds that pts 0%nat ≤ q 0%nat.
       It holds that q (S m) ≤ pts n.
-      (** Rolle's theorem in each gap [(qᵢ, qᵢ₊₁)] gives a zero of the next derivative. *)
+      (* Rolle's theorem in each gap [(qᵢ, qᵢ₊₁)] gives a zero of the next derivative. *)
       We claim that ∀ i : ℕ, ∃ c : ℝ,
         (i < S m)%nat → q i < c ∧ c < q (S i) ∧ df (S j) c = 0 as (Hgap).
       {
@@ -269,7 +269,7 @@ Proof.
         pts 0%nat ≤ r 0%nat ∧ r m ≤ pts n ∧
         ((1 ≤ j + 1)%nat → pts 0%nat < r 0%nat ∧ r m < pts n).
   }
-  (** For [j = n] only one point is left, strictly inside [(pts 0, pts n)]. *)
+  (* For [j = n] only one point is left, strictly inside [(pts 0, pts n)]. *)
   It holds that (n + 0 = n)%nat as (En).
   By (Hind n 0%nat En) it holds that ∃ q : ℕ → ℝ,
     (∀ i : ℕ, (i < 0)%nat → q i < q (S i)) ∧
@@ -418,7 +418,7 @@ Proof.
       It holds that sum_f_R0 (fun k => / INR (fact k) * df k x * (x - x) ^ k) 0
         = / INR (fact 0) * df 0%nat x * (x - x) ^ 0.
       It holds that INR (fact 0) = 1.
-      (** The next step helps Waterproof compute [/ 0!]; the automation cannot reason about
+      (* The next step helps Waterproof compute [/ 0!]; the automation cannot reason about
           inverses on its own. *)
       By Rinv_1 it holds that / INR (fact 0) = 1.
       It holds that (x - x) ^ 0 = 1.
@@ -481,14 +481,14 @@ Proof.
     By (derive_pt_eq_1 (df k) y (df (S k) y) Hd Hk') we conclude that
       derivable_pt_lim (df k) y (df (S k) y).
   }
-  (** The Taylor polynomial at [a], and the constant [K] making [G(a) = 0]. *)
+  (* The Taylor polynomial at [a], and the constant [K] making [G(a) = 0]. *)
   Define P := sum_f_R0 (fun k => / INR (fact k) * df k a * (x - a) ^ k) n.
   It holds that x - a ≠ 0 as (Hxa').
   By (pow_nonzero (x - a) (S n) Hxa') it holds that (x - a) ^ (S n) ≠ 0 as (He).
   Define K := (df 0%nat x - P) / (x - a) ^ (S n).
   By (div_mul_cancel (df 0%nat x - P) ((x - a) ^ (S n)) He) it holds that
     K * (x - a) ^ (S n) = df 0%nat x - P.
-  (** The auxiliary function
+  (* The auxiliary function
       [G(s) = f(x) - ∑_{k≤n} f⁽ᵏ⁾(s)/k!·(x - s)ᵏ - K·(x - s)ⁿ⁺¹]. *)
   Define G := fun s => df 0%nat x
     - sum_f_R0 (fun k => / INR (fact k) * df k s * (x - s) ^ k) n - K * (x - s) ^ (S n).
@@ -510,7 +510,7 @@ Proof.
     By (derivable_pt_lim_minus _ _ y _ _ H1 H2) we conclude that
       derivable_pt_lim G y (Gd y).
   }
-  (** [G] vanishes at both [a] and [x]. *)
+  (* [G] vanishes at both [a] and [x]. *)
   It holds that G a = df 0%nat x - P - K * (x - a) ^ (S n).
   It holds that G a = 0 as (HGa).
   By (taylor_sum_at_center df x n) it holds that
@@ -520,7 +520,7 @@ Proof.
   It holds that G x = df 0%nat x
     - sum_f_R0 (fun k => / INR (fact k) * df k x * (x - x) ^ k) n - K * (x - x) ^ (S n).
   It holds that G x = 0 as (HGx).
-  (** Rolle's theorem between [a] and [x]. *)
+  (* Rolle's theorem between [a] and [x]. *)
   We claim that ∃ c : ℝ, Rmin a x < c ∧ c < Rmax a x ∧ c ≠ x ∧ Gd c = 0 as (Hc).
   {
     Either (a < x) or (¬ (a < x)).
@@ -549,7 +549,7 @@ Proof.
   It holds that Rmin a x < c ∧ c < Rmax a x.
   It holds that c ≠ x.
   It holds that Gd c = 0.
-  (** Solve [G'(c) = 0] for [K]. *)
+  (* Solve [G'(c) = 0] for [K]. *)
   It holds that x - c ≠ 0 as (Hxc).
   By (pow_nonzero (x - c) n Hxc) it holds that (x - c) ^ n ≠ 0.
   It holds that Gd c = 0 - / INR (fact n) * df (S n) c * (x - c) ^ n
@@ -565,7 +565,7 @@ Proof.
   By (Rmult_integral (K - df (S n) c / INR (fact (S n))) (INR (S n)) H4)
     it holds that K - df (S n) c / INR (fact (S n)) = 0 ∨ INR (S n) = 0.
   It holds that K = df (S n) c / INR (fact (S n)) as (HKc).
-  (** Conclude. *)
+  (* Conclude. *)
   We claim that ∀ k : ℕ, (k ≤ n)%nat →
     df k a / INR (fact k) * (x - a) ^ k = / INR (fact k) * df k a * (x - a) ^ k as (Hterm).
   { Take k : ℕ. Assume that (k ≤ n)%nat.

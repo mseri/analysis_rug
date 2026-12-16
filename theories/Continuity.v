@@ -119,7 +119,7 @@ Lemma continuous_image_compact (phi : ℝ → ℝ) (X : ℝ → Prop)
     (Hphi : ∀ x ∈ X, continuity_pt phi x) :
     (fun y => ∃ x ∈ X, y = phi x) is _compact_.
 Proof.
-  (** We pass through sequential compactness, using [sequential_Heine_Borel]
+  (* We pass through sequential compactness, using [sequential_Heine_Borel]
       and the lemmas between Stdlib's [compact] and closed and
       bounded sets. *)
   By (compact_is_closed X HX) it holds that X is _closed_ as (HX_closed).
@@ -286,7 +286,7 @@ Proof.
     Assume that ¬ (∃ alp : ℝ, alp > 0 ∧ (∀ w : ℝ,
       (no_cond w ∧ c ≠ w) ∧ Rabs (w - c) < alp → Rabs (f w - f c) < ε))
       as (Hno_delta).
-    (** For every [n] there is a point within [1/(n+1)] of [c] where [f] is
+    (* For every [n] there is a point within [1/(n+1)] of [c] where [f] is
         [ε]-far from [f c]. *)
     We claim that
       ∀ n : ℕ, ∃ y : ℝ,
@@ -660,7 +660,7 @@ Proof.
   }
   It holds that f a - v < 0 as (Hga).
   It holds that 0 < f b - v as (Hgb).
-  (** [IVT_interv] returns a [sig] (a [Type]), not an [∃] (a [Prop]).
+  (* [IVT_interv] returns a [sig] (a [Type]), not an [∃] (a [Prop]).
       Waterproof's [Obtain] only unpacks [∃], so the witness is extracted
       with [destruct]. *)
   destruct (IVT_interv (fun y => f y - v) a b Hg Hab Hga Hgb) as [z Hz].
@@ -788,7 +788,7 @@ Proof.
       ¬ (∃ δ > 0, ∀ x ∈ ℝ, ∀ y ∈ ℝ,
         A x → A y → Rabs (x - y) < δ → Rabs (f x - f y) < ε)
       as (Hno_delta).
-    (** For every [n] there is a pair of points of [A] within [1/(n+1)] of
+    (* For every [n] there is a pair of points of [A] within [1/(n+1)] of
         each other whose images are [ε]-far apart. *)
     We claim that
       ∀ n : ℕ, ∃ p : ℝ, ∃ q : ℝ,
@@ -806,7 +806,7 @@ Proof.
       It suffices to show that
         ∃ δ > 0, ∀ x ∈ ℝ, ∀ y ∈ ℝ,
           A x → A y → Rabs (x - y) < δ → Rabs (f x - f y) < ε.
-      (** The next two steps help Waterproof show that [δ = 1/(n+1)] is positive; without
+      (* The next two steps help Waterproof show that [δ = 1/(n+1)] is positive; without
           them the automation searches for several seconds. *)
       By (pos_INR n) it holds that INR n ≥ 0.
       It holds that 1 / (INR n + 1) > 0.
@@ -837,7 +837,7 @@ Proof.
         }
         Contradiction.
     }
-    (** Countable choice is applied twice: first to the left points, then to
+    (* Countable choice is applied twice: first to the left points, then to
         the matching right points. *)
     By (countable_choice
         (fun n p => ∃ q : ℝ,
